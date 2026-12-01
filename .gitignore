@@ -1,0 +1,12 @@
+# 操作系统文件
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# 编辑器 / IDE
+.vscode/
+.idea/
+
+# 临时与导出文件
+*.tmp
+*.log

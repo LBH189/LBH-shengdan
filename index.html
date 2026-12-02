@@ -37,7 +37,7 @@ body.intro .tools{pointer-events:none}
 .codecol{position:fixed;left:max(2.2vw,18px);top:max(13vh,104px);margin:0;max-width:min(24vw,300px);font:10px/1.75 Consolas,"SF Mono","Courier New",monospace;color:#7fa3bd;opacity:0;transition:opacity 1.8s ease;pointer-events:none;white-space:pre;z-index:2;text-shadow:0 1px 6px #000}
 .codecol.reveal{opacity:.26}
 @media(max-width:900px){.codecol{display:none}}
-.greet{position:fixed;left:0;right:0;bottom:96px;text-align:center;pointer-events:none;opacity:0;transform:translateY(12px);transition:opacity 1.5s ease,transform 1.5s ease;z-index:4}
+.greet{position:fixed;left:0;right:0;bottom:110px;text-align:center;pointer-events:none;opacity:0;transform:translateY(12px);transition:opacity 1.5s ease,transform 1.5s ease;z-index:4}
 .greet.reveal{opacity:1;transform:none}
 .greet .cn{font:400 clamp(32px,3.9vw,60px)/1.22 "Zhi Mang Xing","Ma Shan Zheng","STXingkai","KaiTi",cursive;font-family:var(--greet-font);letter-spacing:.16em;color:#eaf7ff;text-shadow:0 0 16px #6fd0ff99,0 0 42px #2a8fd066,0 2px 14px #000b}
 .greet .to{margin-top:.35em;display:flex;align-items:baseline;justify-content:center;gap:.42em}
@@ -131,6 +131,9 @@ body.intro .dock .chip{pointer-events:none}
 .letter-photo{background:#fffdf7;padding:9px 9px 28px;box-shadow:0 12px 30px #0006;transform:rotate(-2.5deg)}
 .letter-photo img{width:100%;aspect-ratio:1;object-fit:cover;background:#0d1620;display:block}
 .letter-photo .cap{margin-top:7px;font:10px/1.4 Georgia,serif;color:#4a453c;letter-spacing:.08em}
+.letter-photo-col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.letter-img-ops{display:flex;gap:6px}
+.letter-img-ops .panel-btn{flex:1;min-width:0;min-height:30px;padding:0 6px;font-size:11px;border-radius:7px}
 .letter-fields{display:flex;flex-direction:column;gap:9px}
 .letter-fields label{font-size:11px;letter-spacing:.16em;color:#8fb4ca}
 .letter-fields input,.letter-fields textarea{width:100%;border:1px solid #24445f;border-radius:8px;background:#06111c;color:#eaf8ff;padding:9px 11px;font:13px/1.6 "Microsoft YaHei",sans-serif;outline:none;resize:vertical}
@@ -169,8 +172,34 @@ body.intro .dock .chip{pointer-events:none}
 .font-row button{padding:6px 12px;border:1px solid #1d3a55;border-radius:999px;background:#050f18;color:#8fb3c8;font:12px/1.4 "Microsoft YaHei",sans-serif;cursor:pointer;transition:background .2s,border-color .2s,color .2s,box-shadow .2s}
 .font-row button:hover{border-color:#3f7fa8;color:#dff4ff;background:#0a1a2b}
 .font-row button.active{border-color:var(--accent);color:#f2fbff;background:#0d2434;box-shadow:0 0 14px #7fdcff22}
-.studio-note{margin-top:8px;padding:8px 10px;border:1px solid #1d3a55;border-radius:9px;background:#050f18;color:#7397ac;font-size:11px;line-height:1.55}
+.studio-note{margin-top:8px;padding:7px 10px;border:1px solid #1d3a55;border-radius:9px;background:#050f18;color:#7397ac;font-size:11px;line-height:1.5}
 .seg-row{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 2px}
+.gate-panel{width:min(880px,96vw)}
+.gate-editor{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(250px,.85fr);gap:14px;margin-top:12px}
+.gate-preview{position:relative;min-height:220px;aspect-ratio:16/9;border:1px solid #24445f;border-radius:12px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#0b2436,#03070c 72%)}
+.gate-preview img{display:none;width:100%;height:100%;object-fit:contain;background:#03060f}
+.gate-preview.has img{display:block}
+.gate-preview-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#6f94aa;text-align:center;font-size:13px;pointer-events:none}
+.gate-preview-empty span{font-size:11px;color:#52768c}
+.gate-preview.has .gate-preview-empty{display:none}
+.gate-preview-tag{position:absolute;left:10px;bottom:10px;padding:4px 9px;border:1px solid #2b5878;border-radius:999px;background:#020a11cc;color:#a9d6ee;font-size:10px;letter-spacing:.06em;backdrop-filter:blur(4px)}
+.gate-side{display:flex;flex-direction:column;gap:9px;min-width:0}
+.gate-file-btn{display:flex;align-items:center;justify-content:center;min-height:38px;border-color:#3f7fa8;color:#eaf8ff;cursor:pointer}
+.gate-tools{display:flex;gap:7px;flex-wrap:wrap}
+.gate-tools .panel-btn{flex:1;min-width:96px}
+.gate-meta{color:#7fa6bd;font-size:11px;line-height:1.55;min-height:34px}
+.gate-frame-list{display:flex;gap:8px;overflow-x:auto;padding:5px 2px 9px;margin-top:8px;min-height:104px;scrollbar-width:thin}
+.gate-frame-card{flex:none;width:112px;border:1px solid #1d3a55;border-radius:9px;background:#050f18;overflow:hidden}
+.gate-frame-card.playing{border-color:var(--accent);box-shadow:0 0 12px #7fdcff33}
+.gate-frame-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#03060f;cursor:pointer}
+.gate-frame-info{padding:5px 6px 6px;display:flex;flex-direction:column;gap:4px}
+.gate-frame-name{font-size:10px;color:#8fb4ca;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gate-frame-ops{display:flex;gap:3px}
+.gate-frame-ops button{flex:1;height:22px;padding:0;border:1px solid #24445f;border-radius:5px;background:#071722;color:#b9d9ea;font-size:11px;line-height:1;cursor:pointer}
+.gate-frame-ops button:hover{border-color:var(--accent);color:#fff}
+.gate-frame-empty{flex:1;padding:18px;border:1px dashed #2a4a63;border-radius:9px;color:#6f94aa;text-align:center;font-size:12px}
+.gift-gate.fading{opacity:0;transition:opacity .42s ease}
+.gift-gate.custom-clean .gate-ui{display:none!important}
 .style-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
 .style-col{min-width:0}
 .style-col .studio-sub{margin-top:12px;padding-top:10px}
@@ -179,33 +208,37 @@ body.intro .dock .chip{pointer-events:none}
 .seg-row button{padding:5px 9px;border:1px solid #1d3a55;border-radius:999px;background:#050f18;color:#8fb3c8;font:11px/1.35 "Microsoft YaHei",sans-serif;cursor:pointer;transition:background .2s,border-color .2s,color .2s,box-shadow .2s;white-space:nowrap}
 .seg-row button:hover{border-color:#3f7fa8;color:#dff4ff;background:#0a1a2b}
 .seg-row button.active{border-color:var(--accent);color:#f2fbff;background:#0d2434;box-shadow:0 0 12px #7fdcff22}
-.studio-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.studio-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .studio-actions button{flex:1;min-width:110px;padding:8px 12px;border:1px solid #24445f;border-radius:9px;background:#06111c;color:#cbe8f8;font:12px/1.4 "Microsoft YaHei",sans-serif;cursor:pointer}
 .studio-actions button:hover{border-color:var(--accent);color:#fff}
 .studio-actions button.gold{border-color:#7a5a28;background:#1b1408;color:#ffe7b0}
 
 /* 赛博冷杉：深海军蓝底 + 左侧代码 + 右下花体 */
 body[data-theme="cyber"]{--accent:#7fe8ff;--accent-soft:#60e6ff55}
+body[data-theme="pine"]{--accent:#8be8a5;--accent-soft:#63d98955}
+body[data-theme="pine"] .title h1{color:#effff2;text-shadow:0 0 18px #49d97c88,0 0 48px #1f8e4c66,0 2px 18px #000a}
+body[data-theme="pine"] .title p{color:#cfeeda}
+body[data-theme="pine"] .greet .cn{color:#effff2;text-shadow:0 0 16px #5be88e99,0 0 40px #1f8e4c66,0 2px 12px #000b}
+body[data-theme="pine"] .greet .nm{color:#ffe6b0}
+/* 标题 / 祝福语支持直接拖动排版；只有文字本身接收指针，避免挡住画布 */
+body:not(.viewonly) .title,body:not(.viewonly) .greet{pointer-events:none}
+body:not(.viewonly) .title h1,body:not(.viewonly) .title .ed,body:not(.viewonly) .title p,
+body:not(.viewonly) .greet .cn,body:not(.viewonly) .greet .to,body:not(.viewonly) .greet .en,
+body:not(.viewonly) .greet .nm,body:not(.viewonly) .greet .ln{pointer-events:auto;touch-action:none;cursor:grab}
+body:not(.viewonly).intro .title *,body:not(.viewonly).intro .greet *{pointer-events:none;cursor:default}
+body.dragging-text,body.dragging-text *{cursor:grabbing!important;user-select:none!important}
+.drag-hint{margin-top:3px;font-size:11px;line-height:1.55;color:#7397ac}
 body[data-theme="cyber"] .title h1{color:#f0fdff;text-shadow:0 0 18px #5ee6ff88,0 0 48px #2a8fd066,0 2px 18px #000a}
 body[data-theme="cyber"] .greet .cn{color:#ecfdff;text-shadow:0 0 16px #64e6ff99,0 0 40px #2a8fd066,0 2px 14px #000b}
 body[data-theme="cyber"] .greet .nm{color:#ffe6b0}
-body.cyber-look .title{left:auto;right:max(3vw,22px);top:auto;bottom:max(7vh,46px);text-align:right;max-width:min(44vw,560px)}
-body.cyber-look .title .ed{display:block;font:9px/1.5 "Microsoft YaHei",sans-serif;letter-spacing:.34em;color:#8fd8ffb8;margin-bottom:8px;text-align:right}
-body.cyber-look .title p{display:none}
-body.cyber-look .title h1{font-size:clamp(30px,3.2vw,56px)}
-body.cyber-look .greet{left:max(3vw,22px);right:auto;bottom:max(11vh,92px);text-align:left;max-width:44vw}
-body.cyber-look .greet .to{justify-content:flex-start}
-body.cyber-look .greet .ln{margin-left:0}
 body.cyber-look .codecol{opacity:.28;-webkit-mask-image:linear-gradient(to bottom,#000 66%,transparent 94%);mask-image:linear-gradient(to bottom,#000 66%,transparent 94%)}
 body.viewonly.cyber-look .codecol{display:block!important;opacity:.18}
-body.viewonly.cyber-look .title{bottom:max(10vh,88px)}
 @media(max-width:680px){
-  body.cyber-look .title{left:14px;right:auto;top:14px;bottom:auto;text-align:left;max-width:72vw}
-  body.cyber-look .title .ed{text-align:left}
-  body.cyber-look .greet{left:12px;right:12px;bottom:84px;text-align:center;max-width:none}
-  body.cyber-look .greet .to{justify-content:center}
-  body.cyber-look .greet .ln{margin-left:auto}
   body.viewonly.cyber-look .codecol{display:none!important}
+}
+/* 桌面端：限制代码列高度，避免压住底部按钮 */
+@media(min-width:901px){
+  body.cyber-look .codecol{max-height:40vh;overflow:hidden}
 }
 
 /* ===== 分享版：粒子礼盒开场 ===== */
@@ -221,17 +254,30 @@ body:not(.viewonly) .gift-gate{display:none!important}
 .gate-hint{font:13px/1.6 "Microsoft YaHei",sans-serif;letter-spacing:.22em;color:#d8f2ffd9;text-shadow:0 0 18px #2a8fd0aa,0 2px 12px #000;animation:gateBreath 3.2s ease-in-out infinite}
 .gate-from{margin-top:8px;font:11px/1.5 "Microsoft YaHei",sans-serif;letter-spacing:.18em;color:#86b2c9}
 @keyframes gateBreath{0%,100%{opacity:.55;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
-.share-sense{position:fixed;right:max(2.2vw,18px);bottom:max(22px,env(safe-area-inset-bottom));z-index:18;display:none;align-items:center;gap:8px;padding:10px 16px;border:1px solid #3f7fa8;border-radius:999px;background:#06131ee8;color:#dff4ff;font:12px/1.4 "Microsoft YaHei",sans-serif;letter-spacing:.12em;cursor:pointer;backdrop-filter:blur(10px);box-shadow:0 8px 28px #0008,0 0 22px #4fc3ff22;transition:opacity .6s ease,transform .6s ease}
-.share-sense::before{content:"";width:8px;height:8px;border-radius:50%;background:#7fdcff;box-shadow:0 0 10px #7fdcff}
-.share-sense:hover{border-color:#7fdcff;background:#0a2030f2}
-body.viewonly.gift-opened .share-sense.ready{display:inline-flex}
 .gift-gate.opening{background:transparent;transition:background .7s ease}
-.share-sense:focus-visible{outline:2px solid #7fdcff;outline-offset:3px}
 /* 开箱前藏起标题/祝福；开箱后由原入场类显示 */
 body.viewonly.gift-gate .title,body.viewonly.gift-gate .greet,body.viewonly.gift-gate .hint{opacity:0!important;visibility:hidden!important}
 body.viewonly.tree-coming .title,body.viewonly.tree-coming .greet{opacity:0!important;visibility:hidden!important}
 body.viewonly .codecol{display:none!important}
-@media(max-width:680px){.share-sense{right:14px;bottom:max(16px,env(safe-area-inset-bottom));padding:10px 14px}}
+
+/* ===== 掉落的礼盒 · 愿望卡片 ===== */
+.wish-card{position:fixed;inset:0;z-index:26;display:none;align-items:center;justify-content:center;padding:24px;cursor:pointer;background:radial-gradient(circle at 50% 46%,#0a1624aa,#02060ce6);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.wish-card.open{display:flex;animation:wishCardIn .5s ease both}
+.wish-card-inner{position:relative;width:min(520px,92vw);padding:40px 32px 30px;border:1px solid #c9a468;border-radius:18px;background:linear-gradient(165deg,#0e1c2a,#050a11 58%,#12202e);box-shadow:0 30px 80px #000000cc,inset 0 0 46px #ffcf7a22;text-align:center;color:#f4ead6;overflow:hidden}
+.wish-card-inner:before{content:"";position:absolute;inset:7px;border:1px solid #8a6d3c55;border-radius:13px;pointer-events:none}
+.wish-card-orn{position:relative;font:15px/1 Georgia,serif;letter-spacing:.34em;color:#ffd98a;text-shadow:0 0 18px #ffcf7a88}
+.wish-card-kicker{position:relative;margin-top:12px;font:10px/1.6 "Microsoft YaHei",sans-serif;letter-spacing:.42em;color:#c8a978;text-transform:uppercase}
+.wish-card-text{position:relative;margin:16px auto 0;max-width:420px;font:clamp(21px,3.4vw,30px)/1.75 "KaiTi","STKaiti",Georgia,serif;letter-spacing:.05em;color:#fff6e4;text-shadow:0 0 26px #ffcf7a44;word-break:break-word}
+.wish-card-from{position:relative;margin-top:22px;font:12px/1.6 Georgia,serif;letter-spacing:.14em;color:#c9b894}
+.wish-card-hint{position:relative;margin-top:12px;font:11px/1.5 "Microsoft YaHei",sans-serif;letter-spacing:.2em;color:#8c7a5e}
+@keyframes wishCardIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+
+@media (min-width:681px) and (max-width:900px){
+  .dock-row{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:2px 14px 3px;scrollbar-width:none}
+  .dock-row::-webkit-scrollbar{display:none}
+  .dock .chip{flex:none}
+  .greet{bottom:132px}
+}
 
 @media(max-width:680px){
   .title{left:14px;right:auto;top:14px;bottom:auto;max-width:52vw;text-align:left}
@@ -242,10 +288,14 @@ body.viewonly .codecol{display:none!important}
   .dock-row{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:2px 14px 3px;scrollbar-width:none}
   .dock-row::-webkit-scrollbar{display:none}
   .dock .chip{padding:6px 10px;font-size:11px;border-radius:8px;flex:none}
+  /* 手机首屏先露出最关键的三个入口，其余继续横向滑动 */
+  #gateOpenBtn{order:-2}
+  #shareBtn{order:-1}
   .panel{padding:16px;max-height:90vh;border-radius:14px}
   .panel h3{font-size:19px}
   .letter-layout{grid-template-columns:1fr;gap:12px}
   .letter-photo{max-width:190px;margin:0 auto}
+  .letter-photo-col{max-width:190px;margin:0 auto;width:100%}
   .studio-field{grid-template-columns:92px 1fr 44px;gap:8px}
   .style-grid{grid-template-columns:1fr;gap:0}
   .style-col .studio-sub.first{margin-top:10px;padding-top:10px;border-top:1px solid #163247}
@@ -289,6 +339,9 @@ body.viewonly .codecol{display:none!important}
   .hint{font-size:12px}
   .dock .chip{font-size:12px;padding:7px 11px}
   .panel h3{font-size:21px}
+  .gate-editor{grid-template-columns:1fr}
+  .gate-preview{min-height:170px}
+  .gate-frame-list{min-height:96px}
 }
 @media(max-height:700px){
   .greet .cn{font-size:clamp(26px,7.2vw,34px)}
@@ -344,34 +397,6 @@ body.viewonly .codecol{display:none!important}
 }
 @media(max-height:560px){
   .music-panel{bottom:112px}
-}
-
-/* ================= 体感手势 ================= */
-.sense-panel{position:fixed;left:max(2.2vw,18px);bottom:104px;z-index:12;display:none;flex-direction:column;gap:8px;padding:10px;border:1px solid #1d3a55;border-radius:12px;background:#02060bf2;box-shadow:0 10px 40px #000a}
-.sense-panel.open{display:flex}
-.sense-panel .camwrap{position:relative;line-height:0;border-radius:8px;overflow:hidden;background:#04090f}
-.sense-panel video{width:220px;height:165px;border-radius:8px;object-fit:cover;transform:scaleX(-1);background:#04090f;display:block}
-.sense-panel #senseOverlay{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
-.sense-panel .st{font:12px/1.5 "Microsoft YaHei",sans-serif;letter-spacing:.06em;color:#8fb4ca;max-width:220px}
-.sense-panel .st b{color:#8ee6ff;font-weight:400}
-.sense-panel .st .hit{color:#ffd98a}
-.sense-panel .row{display:flex;gap:6px;flex-wrap:wrap}
-.sense-panel .mini{flex:1;min-width:0;padding:5px 6px;border:1px solid #24445f;border-radius:7px;background:#06111c;color:#9dc4dd;font-size:11px;cursor:pointer}
-.sense-panel .mini:hover{border-color:#3f7fa8;color:#e6f7ff}
-.sense-panel .fist-guide{display:flex;align-items:center;gap:7px;padding:6px 7px;border:1px solid #1d3a55;border-radius:8px;background:#06111c;color:#8fb4ca;font:11px/1.35 "Microsoft YaHei",sans-serif;letter-spacing:.03em}
-.sense-panel .fist-guide img{width:42px;height:42px;object-fit:contain;flex:none;color:#7fd8ff;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px #2f9fd655)}
-.sense-panel .fist-guide b{color:#8ee6ff;font-weight:400}
-.sense-panel .fist-guide.on{border-color:#57b7e0;background:#0a2233;box-shadow:0 0 12px #2f9fd655}
-.sense-toast{position:fixed;left:50%;bottom:34%;transform:translateX(-50%) translateY(8px);z-index:30;padding:10px 20px;border:1px solid #2f6a8e;border-radius:999px;background:#04121cf0;color:#eaf7ff;font:14px/1.4 "Microsoft YaHei",sans-serif;letter-spacing:.12em;opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease;white-space:nowrap;box-shadow:0 0 24px #2f9fd633}
-.sense-toast.show{opacity:1;transform:translateX(-50%)}
-@media(max-width:680px){
-  .sense-panel{left:10px;top:72px;bottom:auto}
-  .sense-panel video{width:132px;height:99px}
-  .sense-panel .st{font-size:11px;max-width:132px}
-  .sense-toast{font-size:13px;padding:9px 16px}
-}
-@media(max-height:560px){
-  .sense-panel video{width:120px;height:90px}
 }
 
 /* 「2」手势：整页文字放大一档（用更高优先级覆盖手机 / 短屏那几档） */
@@ -454,6 +479,7 @@ function lakeMirror(ctx) {
     <button class="chip" type="button" data-theme="gold"><i class="dot" style="background:#ffc766;box-shadow:0 0 8px #ffb14a"></i>熔金圣殿</button>
     <button class="chip" type="button" data-theme="snow"><i class="dot" style="background:#e6f7ff;box-shadow:0 0 8px #bce6ff"></i>雪月星穹</button>
     <button class="chip" type="button" data-theme="flow"><i class="dot" style="background:linear-gradient(90deg,#ff8ae8,#7dffd8,#c9a6ff);box-shadow:0 0 8px #c9a6ff"></i>五色流光</button>
+    <button class="chip" type="button" data-theme="pine"><i class="dot" style="background:#63e58b;box-shadow:0 0 8px #63e58b"></i>绿松圣诞</button>
     <button class="chip" type="button" data-theme="cyber"><i class="dot" style="background:#7fe8ff;box-shadow:0 0 8px #7fe8ff"></i>赛博冷杉</button>
   </div>
   <div class="dock-row">
@@ -462,7 +488,7 @@ function lakeMirror(ctx) {
     <button class="chip action" type="button" id="giftOpenBtn">鎏金礼盒</button>
     <button class="chip action" type="button" id="studioOpenBtn">光影工坊</button>
     <button class="chip action music-btn" type="button" id="musicBtn" aria-expanded="false"><span class="eq"><i></i><i></i><i></i></span>音乐</button>
-    <button class="chip action" type="button" id="senseBtn">手势感应</button>
+    <button class="chip action" type="button" id="gateOpenBtn">开场礼盒</button>
     <button class="chip action" type="button" id="shareBtn">打包分享</button>
     <button class="chip action primary" type="button" id="exportBtn">导出 PNG</button>
   </div>
@@ -486,23 +512,6 @@ function lakeMirror(ctx) {
   <div class="music-note">内置曲由 Web Audio 实时合成，不联网、不占文件；导入的本地音乐只在本机播放，不会写进分享文件。</div>
 </div>
 <audio id="musicAudio" loop preload="auto"></audio>
-
-<div class="sense-panel" id="sensePanel">
-  <div class="camwrap">
-    <video id="senseVideo" playsinline muted autoplay></video>
-    <canvas id="senseOverlay"></canvas>
-  </div>
-  <div class="st" id="senseStat">正在打开摄像头…</div>
-  <div class="fist-guide" id="fistGuide">
-    <img alt="握拳示意图" src="data:image/png;base64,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">
-    <span><b>握拳</b> = 粒子聚成圣诞树</span>
-  </div>
-  <div class="row">
-    <button class="mini" type="button" id="senseAgain">重新授权</button>
-    <button class="mini" type="button" id="senseClose">关掉体感</button>
-  </div>
-</div>
-<div class="sense-toast" id="senseToast"></div>
 
 <div class="pv" id="photoViewer">
   <img id="pvImg" alt="">
@@ -531,11 +540,18 @@ function lakeMirror(ctx) {
       <div><div class="eyebrow">COTTON LETTER</div><h3>冬夜来信</h3></div>
       <button class="close" type="button" data-close="letterModal">×</button>
     </div>
-    <p class="lead">一张重磅棉纸信笺，可以把第一张照片一起印上去，导出成 PNG 发给朋友。</p>
+    <p class="lead">一张重磅棉纸信笺，默认印上第一张照片，也可以换成自己选的图片，导出成 PNG 发给朋友。</p>
     <div class="letter-layout">
-      <div class="letter-photo">
-        <div id="letterPhotoBox" style="width:100%;aspect-ratio:1;background:linear-gradient(160deg,#16324a,#08131d);display:flex;align-items:center;justify-content:center;color:#9fd8ff;font:italic 22px Georgia,serif;text-align:center">Merry<br>Christmas</div>
-        <div class="cap" id="letterPhotoCap">冬夜来信 · 2026.12.25</div>
+      <div class="letter-photo-col">
+        <div class="letter-photo">
+          <div id="letterPhotoBox" style="width:100%;aspect-ratio:1;background:linear-gradient(160deg,#16324a,#08131d);display:flex;align-items:center;justify-content:center;color:#9fd8ff;font:italic 22px Georgia,serif;text-align:center">Merry<br>Christmas</div>
+          <div class="cap" id="letterPhotoCap">冬夜来信 · 2026.12.25</div>
+        </div>
+        <div class="letter-img-ops">
+          <label class="panel-btn" for="letterImgInput">＋ 自定义图片</label>
+          <input id="letterImgInput" type="file" accept="image/*" hidden>
+          <button class="panel-btn" type="button" id="letterImgClearBtn">用第一张照片</button>
+        </div>
       </div>
       <div class="letter-fields">
         <label>TO · 写给谁<input id="letterTo" type="text" value="亲爱的你" maxlength="12"></label>
@@ -557,13 +573,25 @@ function lakeMirror(ctx) {
       <button class="close" type="button" data-close="giftModal">×</button>
     </div>
     <div class="gift-ornament">🎁</div>
-    <div class="countdown" id="giftCountdown">距离圣诞还有 26 天<small>2026.12.25 · 冬夜星穹</small></div>
-    <p class="lead">在树下写一句只属于你的愿望。点亮礼盒时，它会随着星火一起挂上树梢。</p>
-    <textarea class="gift-wish" id="giftWish" maxlength="120" placeholder="例如：希望今年冬天，想见的人都能见到。"></textarea>
+    <div class="countdown" id="giftCountdown">圣诞夜 · 2026.12.25<small>礼物在树下等你</small></div>
+    <p class="lead">一句一行（也可用句号分开）。写几句，树下就落几个礼盒；树上的礼盒一个不少，点开地上的礼盒看对应那句。</p>
+    <textarea class="gift-wish" id="giftWish" maxlength="300" placeholder="例如：
+希望今年冬天，想见的人都能见到。
+愿你被这个世界温柔以待。"></textarea>
     <div class="wish-reveal" id="wishReveal"></div>
     <div class="panel-actions" style="justify-content:center">
       <button class="panel-btn gold" type="button" id="lightGiftBtn">点亮礼盒星光</button>
     </div>
+  </div>
+</div>
+
+<div class="wish-card" id="wishCard" role="dialog" aria-label="礼盒里的愿望">
+  <div class="wish-card-inner">
+    <div class="wish-card-orn">✦ ✦ ✦</div>
+    <div class="wish-card-kicker">A WISH FOR YOU</div>
+    <div class="wish-card-text" id="wishCardText"></div>
+    <div class="wish-card-from" id="wishCardFrom"></div>
+    <div class="wish-card-hint">轻点任意处关闭</div>
   </div>
 </div>
 
@@ -599,11 +627,13 @@ function lakeMirror(ctx) {
         <button type="button" data-font="song">宋体 · 古典</button>
         <button type="button" data-font="hei">黑体 · 现代</button>
       </div>
+      <div class="drag-hint">电脑端可直接拖动画面中的标题 / 祝福语改位置，松手保存。</div>
       <div class="studio-actions">
+        <button type="button" id="resetTextBtn">复位文字</button>
         <button type="button" id="randomTreeBtn">随机一棵</button>
         <button class="gold" type="button" id="resetTreeBtn">恢复默认</button>
       </div>
-      <div class="studio-note">「打包分享」生成单文件 HTML，把名字、主题、树形、色调、背景、挂饰、树顶星、字体、音乐和照片一起打包。对方先看到粒子礼盒，点开才出现这棵树；分享版只留「体感」。</div>
+      <div class="studio-note">打包单文件：名字、主题、树形、背景、字体、音乐、照片和文字位置一起带走；分享版只保留礼物页。</div>
       </div>
       <div class="studio-pane" data-pane="style">
       <div class="style-grid">
@@ -674,6 +704,45 @@ function lakeMirror(ctx) {
   </div>
 </div>
 
+<div class="modal" id="gateModal">
+  <div class="panel gate-panel">
+    <div class="panel-head">
+      <div><div class="eyebrow">GIFT GATE · FRAME BY FRAME</div><h3>开场礼盒</h3></div>
+      <button class="close" type="button" data-close="gateModal">×</button>
+    </div>
+    <p class="lead">给打包后的收礼人换一个开箱画面：按文件名顺序上传逐帧图片，收礼人点开礼盒后逐帧播放，再出现圣诞树。不添加时仍用默认粒子礼盒。</p>
+    <div class="gate-editor">
+      <div class="gate-preview" id="gatePreviewBox">
+        <img id="gatePreviewImg" alt="开场礼盒预览">
+        <div class="gate-preview-empty" id="gatePreviewEmpty">还没有自定义帧<br><span>上传逐帧图片后在这里预览</span></div>
+        <div class="gate-preview-tag" id="gatePreviewTag">默认粒子礼盒</div>
+      </div>
+      <div class="gate-side">
+        <label class="panel-btn gate-file-btn" for="gateFileInput">＋ 选择逐帧图片</label>
+        <input id="gateFileInput" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+        <div class="gate-tools">
+          <button class="panel-btn" type="button" id="gatePreviewBtn">预览逐帧</button>
+          <button class="panel-btn" type="button" id="gateClearBtn">恢复默认礼盒</button>
+        </div>
+        <label class="studio-field"><span>每帧停留</span><input id="gateFrameMsRange" type="range" min="20" max="500" step="10" value="90"><span class="val" id="gateFrameMsVal">90ms</span></label>
+        <div class="studio-sub">画面适配</div>
+        <div class="seg-row" id="gateFitRow">
+          <button class="active" type="button" data-fit="cover">铺满屏幕</button>
+          <button type="button" data-fit="contain">完整显示</button>
+        </div>
+        <label class="toggle" style="margin-top:2px"><input id="gateUiToggle" type="checkbox">叠加默认文案</label>
+        <div class="gate-meta" id="gateMeta">未添加帧 · 使用默认粒子礼盒</div>
+        <div class="studio-note">逐帧图默认只显示你的画面，建议在帧里自带“轻点打开”提示；勾选后可叠加系统文案。图片会压缩后嵌入分享文件，刷新前自动记忆在本机。</div>
+      </div>
+    </div>
+    <div class="gate-frame-list" id="gateFrameList"></div>
+    <div class="panel-actions">
+      <button class="panel-btn" type="button" data-close="gateModal">收起</button>
+      <button class="panel-btn gold" type="button" id="gateShareBtn">保存并打包分享</button>
+    </div>
+  </div>
+</div>
+
 <!-- 分享版开场：由粒子组成的圣诞礼盒。只有带 __SHARE__ 的打包文件才会显示。 -->
 <div class="gift-gate" id="giftGate" role="button" tabindex="0" aria-label="点开圣诞礼物">
   <canvas id="giftGateCanvas" aria-hidden="true"></canvas>
@@ -686,7 +755,6 @@ function lakeMirror(ctx) {
     </div>
   </div>
 </div>
-<button class="share-sense" id="shareSenseBtn" type="button">体感</button>
 
 <script id="bootState"></script>
 <script>
@@ -744,6 +812,14 @@ let heightFactor = 1, densityFactor = 1, auroraStrength = .58;
 /* 新工坊参数：光线、树灯、背景、树形、树体色调、挂饰、树顶星、灯带圈数 */
 let lightLevel = 1, treeLightFactor = 1;
 let bgStyle = 'theme', treeShape = 'classic', treeTone = 'theme';
+/* 分享版开场礼盒：编辑页可上传逐帧图，打包后嵌入 SHARE.giftFrames */
+let gateFrames = [];
+let gateFrameMs = 90;
+let gateFit = 'cover';
+let gateUiOn = false;
+const GATE_FRAME_KEY = 'stree.gateframes.v1';
+const GATE_FRAME_MAX = 48;
+const GATE_FRAME_MAX_CHARS = 7000000;
 let ornamentStyle = 'warm', topperStyle = 'star5';
 let ribbonTurns = 8.2, ornamentFactor = 1;
 let INTRO_END = 5.85, TITLE_REVEAL = 6.3, GREET_REVEAL = 6.6, STAR_REVEAL = 5.08;
@@ -762,6 +838,9 @@ let treeBuilding = false, treeBuildTimer = 0;
 const debris = [];
 /* 「3」手势：礼盒往下掉（-1 表示没在掉） */
 let giftDropT = -1;
+/* 开箱后礼盒掉到地面停住，点一下弹愿望卡片 */
+let giftFallMode = false, giftFallT = 0;
+let groundGifts = [];
 
 const pointer = { x: 0, y: 0, active: false, last: 0 };
 /* 视频还原模式：参考视频里只有白色光带 + 星尘 + 极小暖色挂饰 + 湖面倒影，
@@ -848,6 +927,13 @@ const THEMES = {
     bg: ['#1a0b2a', '#10061c', '#080310', '#04020a', '#010104'],
     aurora: ['255,80,200', '70,240,220']
   },
+  pine: {
+    name: '绿松圣诞', sub: '松林绿意 · 暖金灯火',
+    c: ['#effff2', '#a8f0b8', '#38c86e'],
+    ring: '120,240,160', core: '225,255,232',
+    bg: ['#0a2117', '#071a12', '#04110c', '#020a07', '#010403'],
+    aurora: ['70,230,150', '190,255,210']
+  },
   cyber: {
     name: '赛博冷杉', sub: '深海军蓝 · 冰蓝粒子冷杉',
     c: ['#f0feff', '#b9f2ff', '#55e0ff'],
@@ -874,6 +960,85 @@ function applyFont(key, quiet) {
   document.body.style.setProperty('--greet-font', GREET_FONTS[k]);
   document.querySelectorAll('#fontRow [data-font]').forEach(b => {
     b.classList.toggle('active', b.dataset.font === k);
+  });
+}
+
+/* ================= 文字位置：直接拖动标题 / 祝福语 ================= */
+let titlePos = null, greetPos = null;
+function readTextPos(v) {
+  if (!v || typeof v.x !== 'number' || typeof v.y !== 'number') return null;
+  if (!isFinite(v.x) || !isFinite(v.y)) return null;
+  return { x: Math.min(1, Math.max(0, v.x)), y: Math.min(1, Math.max(0, v.y)) };
+}
+function applyTextPosition(el, pos) {
+  if (!el) return;
+  if (!pos) {
+    ['left', 'top', 'right', 'bottom', 'width', 'max-width', 'position'].forEach(p => el.style.removeProperty(p));
+    return;
+  }
+  el.style.position = 'fixed';
+  el.style.left = (pos.x * 100).toFixed(3) + '%';
+  el.style.top = (pos.y * 100).toFixed(3) + '%';
+  el.style.right = 'auto';
+  el.style.bottom = 'auto';
+  el.style.width = 'max-content';
+  el.style.maxWidth = el.classList.contains('greet') ? 'calc(100vw - 16px)' : 'min(86vw, 620px)';
+}
+function applyTextPositions() {
+  applyTextPosition(titleEl, titlePos);
+  applyTextPosition(greetEl, greetPos);
+}
+function setTextPosition(key, x, y, persist) {
+  const el = key === 'title' ? titleEl : greetEl;
+  const pos = { x: Math.min(1, Math.max(0, x)), y: Math.min(1, Math.max(0, y)) };
+  if (key === 'title') titlePos = pos; else greetPos = pos;
+  applyTextPosition(el, pos);
+  if (persist !== false) savePrefs();
+}
+function resetTextPositions(showTip) {
+  titlePos = null;
+  greetPos = null;
+  applyTextPositions();
+  savePrefs();
+  if (showTip && typeof sayShow === 'function') sayShow('文字位置 · 已恢复主题默认');
+}
+let textDrag = null;
+function beginTextDrag(e, el, key) {
+  if (VIEWONLY || document.body.classList.contains('intro')) return;
+  if (e.button !== undefined && e.button !== 0) return;
+  if (e.target.closest('a,button,input,textarea')) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const r = el.getBoundingClientRect();
+  textDrag = { el, key, dx: e.clientX - r.left, dy: e.clientY - r.top };
+  document.body.classList.add('dragging-text');
+  window.addEventListener('pointermove', onTextDragMove, { passive: false });
+  window.addEventListener('pointerup', endTextDrag);
+  window.addEventListener('pointercancel', endTextDrag);
+}
+function onTextDragMove(e) {
+  if (!textDrag) return;
+  e.preventDefault();
+  const el = textDrag.el;
+  const w = el.getBoundingClientRect().width || 1;
+  const h = el.getBoundingClientRect().height || 1;
+  const x = Math.min(Math.max(8, innerWidth - w - 8), Math.max(8, e.clientX - textDrag.dx));
+  const y = Math.min(Math.max(8, innerHeight - h - 8), Math.max(8, e.clientY - textDrag.dy));
+  setTextPosition(textDrag.key, x / innerWidth, y / innerHeight, false);
+}
+function endTextDrag() {
+  if (!textDrag) return;
+  textDrag = null;
+  document.body.classList.remove('dragging-text');
+  window.removeEventListener('pointermove', onTextDragMove);
+  window.removeEventListener('pointerup', endTextDrag);
+  window.removeEventListener('pointercancel', endTextDrag);
+  savePrefs();
+}
+if (!VIEWONLY) {
+  [[titleEl, 'title'], [greetEl, 'greet']].forEach(([el, key]) => {
+    el.addEventListener('pointerdown', e => beginTextDrag(e, el, key));
+    el.addEventListener('dragstart', e => e.preventDefault());
   });
 }
 
@@ -914,6 +1079,8 @@ function resize() {
   W = innerWidth;
   H = innerHeight;
   dpr = Math.min(devicePixelRatio || 1, 1.5);
+  /* 手机先降一点画布分辨率，把帧时间让给粒子数量：树形更完整，手势也更跟手 */
+  if (W <= 680 && renderScale > .82) renderScale = .82;
   const d = dpr * renderScale;
   canvas.width = Math.round(W * d);
   canvas.height = Math.round(H * d);
@@ -1511,6 +1678,95 @@ function drawGifts(r, front) {
   ctx.globalCompositeOperation = prevComp;
 }
 
+/* ===== 开箱后：树上的礼盒落到地面、停住、可点击 ===== */
+function wishLines() {
+  const raw = ((giftWish && giftWish.value) || '').trim();
+  const parts = raw.split(/\r?\n|[。！；;]/).map(s => s.trim()).filter(Boolean);
+  return parts.length ? parts : ['愿今年冬天，想见的人都能见到。'];
+}
+function dropGiftsToGround() {
+  if (!giftsOn || giftFallMode) return false;
+  const alive = gifts.filter(g => g.sx > 0 && g.sy > 0);
+  if (alive.length < 3) return false;
+  /* 提醒：树上礼盒一个不动，掉下来的数量 = 愿望条数（最多 12 个） */
+  const wishes = wishLines().slice(0, 12);
+  const n = wishes.length;
+  /* 分享版落到底部雪地；编辑页抬高一些，别压住底部大标题 */
+  const floorY = VIEWONLY ? H - 74 : H - 250;
+  groundGifts = wishes.map((txt, i) => {
+    const g = alive[i % alive.length];
+    const s = Math.max(18, (g.sr || 20) * 1.12);
+    const gap = Math.min(104, s * 3.4);
+    const tx = Math.min(W - s * 1.4, Math.max(s * 1.4, center + (i - (n - 1) / 2) * gap));
+    return {
+      x: g.sx, y: g.sy, x0: g.sx, y0: g.sy,
+      tx, ty: floorY - (i % 3) * s * .26,
+      s, pal: g.pal, open: true, rot: 0,
+      tilt: (i % 2 ? 1 : -1) * (.22 + (i % 5) * .08),
+      delay: i * .08,
+      wish: txt, dying: false, dieT: 0
+    };
+  });
+  giftFallMode = true;
+  giftFallT = 0;
+  starFlash = Math.max(starFlash, .55);
+  return true;
+}
+function updateGroundGifts(dt) {
+  if (!giftFallMode) return;
+  giftFallT += dt;
+  for (const gg of groundGifts) {
+    const k = Math.min(1, Math.max(0, giftFallT - gg.delay) / .92);
+    gg.x = gg.x0 + (gg.tx - gg.x0) * k;
+    gg.y = gg.y0 + (gg.ty - gg.y0) * k * k;
+    gg.rot = gg.tilt * k;
+    if (gg.dying) gg.dieT += dt;
+  }
+  groundGifts = groundGifts.filter(gg => !gg.dying || gg.dieT < .34);
+}
+function drawGroundGifts() {
+  if (!giftFallMode) return;
+  const prevComp = ctx.globalCompositeOperation;
+  ctx.globalCompositeOperation = 'source-over';
+  for (const gg of groundGifts) {
+    const k = Math.min(1, Math.max(0, giftFallT - gg.delay) / .92);
+    if (k <= 0) continue;
+    const die = gg.dying ? Math.min(1, gg.dieT / .34) : 0;
+    if (die >= 1) continue;
+    const s = gg.s * (1 - die * .78);
+    const y = gg.y - die * gg.s * 1.5;
+    if (k >= .985 && die <= 0) {
+      /* 落地后的地面投影 */
+      ctx.globalAlpha = .22;
+      ctx.fillStyle = '#000';
+      ctx.beginPath();
+      ctx.ellipse(gg.x, gg.ty + gg.s * .62, gg.s * .58, gg.s * .13, 0, 0, tau);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+    drawGiftBox(gg.x, y, s, gg.rot + die * .6, 0, gg.pal, gg.open);
+  }
+  ctx.globalAlpha = 1;
+  ctx.globalCompositeOperation = prevComp;
+}
+function groundGiftAt(px, py) {
+  if (!giftFallMode || giftFallT < .9) return null;
+  for (let i = groundGifts.length - 1; i >= 0; i--) {
+    const gg = groundGifts[i];
+    if (gg.dying) continue;
+    const dx = Math.abs(px - gg.x), dy = py - (gg.y + gg.s * .12);
+    if (dx < gg.s * 1.05 && dy < gg.s * 1.0) return gg;
+  }
+  return null;
+}
+function popGroundGift(gg) {
+  if (!gg || gg.dying) return;
+  gg.dying = true;
+  gg.dieT = 0;
+  burst(gg.x, gg.y);
+  starFlash = Math.max(starFlash, .4);
+}
+
 /* ================= 照片拍立得挂件 ================= */
 const photoItems = [];
 /* 用已有图源（点开分享版时的内嵌图）恢复一张照片，保留原来的位置 */
@@ -1769,6 +2025,10 @@ function applyTreeTone() {
   SPR[2] = toneSpriteCache[treeTone][1];
   SPR[3] = toneSpriteCache[treeTone][2];
 }
+function applyThemeButtonState() {
+  if (!themeRow) return;
+  themeRow.querySelectorAll('[data-theme]').forEach(b => b.classList.toggle('active', b.dataset.theme === currentKey));
+}
 function applyTheme(key, quiet) {
   const known = Object.prototype.hasOwnProperty.call(THEMES, key);
   const t = known ? THEMES[key] : THEMES.aurora;
@@ -1781,21 +2041,13 @@ function applyTheme(key, quiet) {
   sprCyan = makeSprite(t.c[2]);
   SPR[1] = sprIce; SPR[2] = sprBlue; SPR[3] = sprCyan;
   applyTreeTone();
-  /* 赛博冷杉用更慢的 5 步入场；其他主题保持原节奏 */
-  if (currentKey === 'cyber') {
-    TREE_BUILD_START = 1.95; TREE_BUILD_END = 5.00;
-    RIB_DRAW_START = 6.35; RIB_DRAW_END = 7.85;
-    STAR_REVEAL = 6.35; TITLE_REVEAL = 6.90; GREET_REVEAL = 7.20; INTRO_END = 8.00;
-  } else {
-    TREE_BUILD_START = 1.55; TREE_BUILD_END = 5.08;
-    RIB_DRAW_START = 1.55; RIB_DRAW_END = 5.08;
-    STAR_REVEAL = 5.08; TITLE_REVEAL = 6.3; GREET_REVEAL = 6.6; INTRO_END = 5.85;
-  }
+  /* 所有主题共用同一套入场节奏：光带起笔、星随笔画上升、树体同步成形 */
+  TREE_BUILD_START = 1.55; TREE_BUILD_END = 5.08;
+  RIB_DRAW_START = 1.55; RIB_DRAW_END = 5.08;
+  STAR_REVEAL = 5.08; TITLE_REVEAL = 6.3; GREET_REVEAL = 6.6; INTRO_END = 5.85;
   const titleP = titleEl.querySelector('p');
   if (titleP) titleP.textContent = t.sub;
-  if (themeRow) {
-    themeRow.querySelectorAll('[data-theme]').forEach(b => b.classList.toggle('active', b.dataset.theme === currentKey));
-  }
+  applyThemeButtonState();
   buildBg();
   if (!quiet) draw();
 }
@@ -1914,16 +2166,11 @@ function drawStar() {
     drawStarAt(center, apexY, R, 1, 1 + starFlash * 1.1);
     return;
   }
-  if (age < (currentKey === 'cyber' ? TREE_BUILD_END : RIB_DRAW_START)) {
+  if (age < RIB_DRAW_START) {
     const pos = entryStarPos(age);
     const vis = easeOutCubic(clamp01((age - .12) / .50));
     if (vis <= .001) return;
     drawStarAt(pos.x, pos.y, scale * (.018 + .007 * vis), .35 + .65 * vis, .55 + .35 * vis);
-    return;
-  }
-  if (currentKey === 'cyber') {
-    const settle = easeOutCubic(clamp01((age - TREE_BUILD_END) / .75));
-    drawStarAt(center, apexY, scale * (.032 + .018 * settle), 1, .55 + .45 * settle + starFlash * 1.1);
     return;
   }
   const g = ribProgress(age);
@@ -2080,53 +2327,7 @@ function entryStarPos(age) {
     u
   };
 }
-/* 赛博冷杉 0–2s：近景冰晶 / 金青挂球 / 雪花的浅景深，随镜头拉开向外散 */
-function drawCyberPrelude(age) {
-  if (currentKey !== 'cyber' || introDone || posterMode || age > 2.8) return;
-  const fade = 1 - clamp01((age - 1.15) / 1.35);
-  if (fade <= .003) return;
-  const zoom = .76 + .34 * easeOutCubic(clamp01(age / 2.35));
-  const cx = W * .5, cy = H * .43;
-  const bank = [
-    [-.42, -.26, .050, 0], [-.28, -.05, .032, 1], [-.12, -.34, .022, 2],
-    [.08, -.24, .040, 1], [.30, -.33, .027, 0], [.43, -.12, .046, 2],
-    [-.46, .12, .038, 2], [-.30, .28, .020, 3], [-.08, .18, .034, 1],
-    [.16, .26, .048, 0], [.34, .18, .024, 3], [.45, .36, .036, 1],
-    [-.18, .44, .026, 0], [.04, .42, .018, 2], [.26, .46, .030, 3],
-    [-.38, -.40, .018, 2], [.38, -.42, .021, 1], [.02, -.44, .016, 3]
-  ];
-  const pal = [sprIce, sprWhite, sprCyan, sprGold];
-  ctx.save();
-  ctx.globalCompositeOperation = 'lighter';
-  for (let i = 0; i < bank.length; i++) {
-    const b = bank[i];
-    const drift = Math.sin(time * (.42 + i * .013) + i * 2.1);
-    const px = cx + b[0] * W * zoom + drift * W * .012;
-    const py = cy + b[1] * H * zoom + Math.cos(time * (.35 + i * .011) + i) * H * .008;
-    const s = b[2] * W * (.92 + .18 * Math.sin(time * .8 + i));
-    const a = (.055 + (i % 4 === 3 ? .10 : .045)) * fade * (.65 + .35 * Math.sin(time * 1.8 + i));
-    ctx.globalAlpha = a;
-    ctx.drawImage(pal[i % 4], px - s, py - s, s * 2, s * 2);
-    if (i === 1 || i === 5) drawBall(px, py, s * .18, 'gold', 0, .58 * fade);
-    if (i === 3 || i === 8) drawBall(px, py, s * .16, 'cyan', 0, .52 * fade);
-    if (i % 5 === 0) {
-      ctx.globalAlpha = a * .55;
-      ctx.drawImage(sprWhite, px - s * .16, py - s * .16, s * .32, s * .32);
-    }
-  }
-  /* 底部白光：粒子开始旋舞的起点 */
-  const burst = clamp01((age - 1.15) / .45) * (1 - clamp01((age - 1.85) / .85));
-  if (burst > .001) {
-    ctx.globalAlpha = .22 * burst;
-    const g = ctx.createRadialGradient(cx, H * .83, 0, cx, H * .83, W * .24);
-    g.addColorStop(0, 'rgba(235,255,255,.95)');
-    g.addColorStop(.34, 'rgba(120,225,255,.34)');
-    g.addColorStop(1, 'rgba(70,180,255,0)');
-    ctx.fillStyle = g;
-    ctx.fillRect(cx - W * .24, H * .83 - W * .24, W * .48, W * .48);
-  }
-  ctx.restore();
-}
+/* 所有主题共用入场：星落湖面，绕树而上 */
 function drawEntry() {
   if (topperStyle === 'none') return;
   const age = introAge();
@@ -2512,9 +2713,9 @@ function draw() {
   snowBoost *= .972;
   auroraPulse *= .962;
   rotBoost *= .955;
-  spinTurbo *= .99;
   starFlash *= .94;
   updateDebris(dtSpin);
+  updateGroundGifts(dtSpin);
   if (giftDropT >= 0) {
     giftDropT += dtSpin;
     if (giftDropT > 4.6) giftDropT = -1;
@@ -2539,7 +2740,6 @@ function draw() {
   glowAt(sprBlue, center, baseY, scale * .55, (.045 + .012 * Math.sin(time * .9 + 1)) * envIn);
 
   drawEntry();
-  drawCyberPrelude(age);
   drawBaseRipples();
 
   if (codeRainOn && age > 2.5) drawCode();
@@ -2717,6 +2917,8 @@ function draw() {
   drawPhotos(rot, true);
   drawGround(rot, true);
   orbitHalf(true);
+  /* 落地的礼盒画在最上层，保证点得到 */
+  drawGroundGifts();
 
   /* 星星 */
   ctx.globalCompositeOperation = 'lighter';
@@ -3066,15 +3268,18 @@ canvas.addEventListener('pointermove', (e) => {
 canvas.addEventListener('pointerleave', () => { pointer.active = false; });
 canvas.addEventListener('pointerdown', (e) => {
   const mx = e.clientX, my = e.clientY;
+  /* 0) 掉到地面的礼盒：点一下收起这一个，同时弹它带的愿望卡片 */
+  if (giftFallMode) {
+    const gg = groundGiftAt(mx, my);
+    if (gg) { popGroundGift(gg); showWishCard(gg.wish); return; }
+  }
   /* 1) 先看有没有点到礼盒：点一下开盖、再点一下合上 */
   const gHit = giftAt(mx, my);
   if (gHit && introAge() > 5.5) { toggleGift(gHit); return; }
   /* 2) 点到照片就放大看 */
   const pHit = photoAt(mx, my);
   if (pHit && introAge() > 5.5) { openPhotoViewer(pHit); return; }
-  if (VIEWONLY) return;
-  const now = performance.now();
-  pointer.x = mx; pointer.y = my; pointer.active = true;
+  /* 入场动画期间点一下就直接跳到结尾，分享版和直接打开网页一致 */
   if (introAge() < INTRO_END) {
     introStart = time - (INTRO_END + .35);
     introStarShot = true;
@@ -3082,6 +3287,9 @@ canvas.addEventListener('pointerdown', (e) => {
     finishIntro();
     return;
   }
+  if (VIEWONLY) return;
+  const now = performance.now();
+  pointer.x = mx; pointer.y = my; pointer.active = true;
   if (now - lastDown < 320) { lastDown = 0; toggle(); return; }
   lastDown = now;
   burst(mx, my);
@@ -3133,12 +3341,32 @@ const photoGrid = document.getElementById('photoGrid');
 const photoInput = document.getElementById('photoInput');
 const letterPhotoBox = document.getElementById('letterPhotoBox');
 const letterPhotoCap = document.getElementById('letterPhotoCap');
+let letterCustomImg = null;   /* 信笺自定义图（Image 对象，供导出 PNG 直接绘制） */
+let letterCustomSrc = '';     /* 对应的 dataURL，会一起存进本地设置 */
 const letterTo = document.getElementById('letterTo');
 const letterFrom = document.getElementById('letterFrom');
 const letterMsg = document.getElementById('letterMsg');
 const giftCountdown = document.getElementById('giftCountdown');
 const giftWish = document.getElementById('giftWish');
 const wishReveal = document.getElementById('wishReveal');
+const wishCard = document.getElementById('wishCard');
+const wishCardText = document.getElementById('wishCardText');
+const wishCardFrom = document.getElementById('wishCardFrom');
+function wishCardMessage() {
+  return ((giftWish && giftWish.value) || '').trim() || '愿今年冬天，想见的人都能见到。';
+}
+function showWishCard(text) {
+  if (!wishCard) return;
+  wishCardText.textContent = ((text || '').trim() || wishCardMessage());
+  wishCardFrom.textContent = 'to ' + (greetName || '你') + '　·　from ' + (((letterFrom && letterFrom.value) || '').trim() || '守夜人');
+  wishCard.classList.add('open');
+  starFlash = Math.max(starFlash, .4);
+}
+function hideWishCard() {
+  if (wishCard) wishCard.classList.remove('open');
+}
+if (wishCard) wishCard.addEventListener('pointerdown', (e) => { e.preventDefault(); hideWishCard(); });
+addEventListener('keydown', (e) => { if (e.code === 'Escape') hideWishCard(); });
 const heightRange = document.getElementById('heightRange');
 const speedRange = document.getElementById('speedRange');
 const densityRange = document.getElementById('densityRange');
@@ -3201,15 +3429,45 @@ document.querySelectorAll('.modal').forEach(m => {
 addEventListener('keydown', e => { if (e.code === 'Escape') document.querySelectorAll('.modal.open').forEach(m => m.classList.remove('open')); });
 
 themeRow.addEventListener('click', e => {
-  const btn = e.target.closest('[data-theme]');
+  const btn = e.target.closest('button[data-theme]');
   if (!btn) return;
-  if (btn.dataset.theme === 'cyber') { applyCyberPreset(); return; }
-  applyTheme(btn.dataset.theme);
+  const key = btn.dataset.theme;
+  if (key === 'cyber') { applyCyberPreset(); return; }
+  if (key === 'pine') {
+    treeTone = 'theme';
+    bgStyle = 'theme';
+    applyTheme('pine');
+    syncStudioControls();
+    queueSavePrefs();
+    return;
+  }
+  applyTheme(key);
   queueSavePrefs();
 });
 
 document.getElementById('photoOpenBtn').addEventListener('click', () => openModal('photoModal'));
 document.getElementById('letterOpenBtn').addEventListener('click', () => openModal('letterModal'));
+/* 信笺自定义图：选图 / 回到第一张照片 */
+const letterImgInput = document.getElementById('letterImgInput');
+const letterImgClearBtn = document.getElementById('letterImgClearBtn');
+if (letterImgInput) {
+  letterImgInput.addEventListener('change', async () => {
+    const file = (letterImgInput.files || [])[0];
+    letterImgInput.value = '';
+    if (!file) return;
+    try {
+      const src = await readLetterImgFile(file);
+      setLetterCustomSrc(src);
+      savePrefs();
+    } catch (e) { alert('这张图片读不出来，换一张试试。'); }
+  });
+}
+if (letterImgClearBtn) {
+  letterImgClearBtn.addEventListener('click', () => {
+    setLetterCustomSrc('');
+    savePrefs();
+  });
+}
 document.getElementById('giftOpenBtn').addEventListener('click', () => openModal('giftModal'));
 document.getElementById('studioOpenBtn').addEventListener('click', () => openModal('studioModal'));
 
@@ -3242,16 +3500,19 @@ function updateLetterPhoto() {
   if (!letterPhotoBox) return;
   letterPhotoBox.innerHTML = '';
   const p = photoItems[0];
-  if (p) {
+  const custom = letterCustomImg && letterCustomImg.complete && letterCustomImg.naturalWidth ? letterCustomImg : null;
+  if (custom || p) {
     const img = new Image();
-    img.src = p.url;
-    img.alt = '信笺照片';
+    img.src = custom ? letterCustomSrc : p.url;
+    img.alt = custom ? '信笺自定义图' : '信笺照片';
     img.style.cssText = 'width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#0d1620';
     letterPhotoBox.appendChild(img);
     letterPhotoBox.style.background = '#0d1620';
     letterPhotoBox.style.padding = '0';
     letterPhotoBox.style.display = 'block';
-    letterPhotoCap.textContent = p.no + ' · 2026.12.25';
+    letterPhotoBox.style.color = '';
+    letterPhotoBox.style.textAlign = '';
+    letterPhotoCap.textContent = (custom ? '自定义图' : p.no) + ' · 2026.12.25';
   } else {
     letterPhotoBox.style.background = 'linear-gradient(160deg,#16324a,#08131d)';
     letterPhotoBox.style.display = 'flex';
@@ -3264,6 +3525,41 @@ function updateLetterPhoto() {
     letterPhotoCap.textContent = '冬夜来信 · 2026.12.25';
   }
 }
+/* 自定义信笺图：读本地文件 → 压到 900px 的 JPEG dataURL，预览和导出共用 */
+function setLetterCustomSrc(src) {
+  letterCustomSrc = typeof src === 'string' && src.indexOf('data:image/') === 0 ? src : '';
+  letterCustomImg = null;
+  if (!letterCustomSrc) { updateLetterPhoto(); return; }
+  const im = new Image();
+  im.onload = () => { letterCustomImg = im; updateLetterPhoto(); };
+  im.onerror = () => { letterCustomImg = null; updateLetterPhoto(); };
+  im.src = letterCustomSrc;
+  updateLetterPhoto();
+}
+function readLetterImgFile(file) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => {
+      const im = new Image();
+      im.onload = () => {
+        const max = 900;
+        const k = Math.min(1, max / Math.max(im.naturalWidth || 1, im.naturalHeight || 1));
+        const c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round((im.naturalWidth || 600) * k));
+        c.height = Math.max(1, Math.round((im.naturalHeight || 600) * k));
+        const g = c.getContext('2d');
+        g.fillStyle = '#0b1622';
+        g.fillRect(0, 0, c.width, c.height);
+        g.drawImage(im, 0, 0, c.width, c.height);
+        resolve(c.toDataURL('image/jpeg', .84));
+      };
+      im.onerror = () => reject(new Error('image decode failed'));
+      im.src = String(r.result || '');
+    };
+    r.onerror = () => reject(r.error || new Error('read failed'));
+    r.readAsDataURL(file);
+  });
+}
 photoInput.addEventListener('change', () => {
   const files = Array.from(photoInput.files || []);
   const room = 8 - photoItems.length;
@@ -3275,21 +3571,16 @@ document.getElementById('clearPhotosBtn').addEventListener('click', () => {
 });
 
 function updateGiftCountdown() {
-  const now = new Date();
-  let year = now.getFullYear();
-  let target = new Date(year, 11, 25, 0, 0, 0);
-  if (now >= target) { year += 1; target = new Date(year, 11, 25, 0, 0, 0); }
-  const ms = target - now;
-  const days = Math.floor(ms / 86400000);
-  const hours = Math.floor((ms % 86400000) / 3600000);
-  const mins = Math.floor((ms % 3600000) / 60000);
-  giftCountdown.innerHTML = (days > 0 ? '距离圣诞还有 ' + days + ' 天' : '距离圣诞还有 ' + hours + ' 小时')
-    + '<small>' + year + '.12.25 · 冬夜星穹</small>';
-  return { days, hours, mins, year };
+  /* 不再实时倒数：固定写圣诞夜，文案跟着分享文件走 */
+  if (!giftCountdown) return null;
+  giftCountdown.innerHTML = '圣诞夜 · 2026.12.25<small>礼物在树下等你</small>';
+  return { days: 0, hours: 0, mins: 0, year: 2026 };
 }
 document.getElementById('lightGiftBtn').addEventListener('click', () => {
-  const wish = (giftWish.value || '').trim() || '愿今年冬天，想见的人都能见到。';
-  wishReveal.textContent = '「' + wish + '」已系上树梢，等雪落下来。';
+  const lines = wishLines();
+  wishReveal.textContent = lines.length > 1
+    ? '写下的 ' + lines.length + ' 句愿望，会变成 ' + Math.min(lines.length, 12) + ' 个礼盒落到树下，点开哪一个都能看到对应那句。'
+    : '「' + lines[0] + '」已放进树下的礼盒，落下来后点开就能看到。';
   wishReveal.classList.add('show');
   /* 点亮即开盒：盒盖掀开、星光常亮，这个状态会一起打包进分享文件 */
   giftOpen = true;
@@ -3300,6 +3591,11 @@ document.getElementById('lightGiftBtn').addEventListener('click', () => {
   savePrefs();
   starFlash = 1;
   burst(center, treeTop + treeH * .62);
+  /* 礼盒开始往地面掉，落地后点任意一个都能看到这句愿望 */
+  let tries = 10;
+  const tryDrop = () => { if (dropGiftsToGround() || --tries <= 0) return; setTimeout(tryDrop, 200); };
+  tryDrop();
+  setTimeout(() => { if (typeof closeModal === 'function') closeModal('giftModal'); }, 600);
 });
 
 heightRange.addEventListener('input', () => { heightVal.textContent = parseFloat(heightRange.value).toFixed(2); });
@@ -3363,6 +3659,7 @@ document.querySelectorAll('[data-pane-btn]').forEach(btn => {
 });
 document.getElementById('randomTreeBtn').addEventListener('click', applyRandomTree);
 document.getElementById('resetTreeBtn').addEventListener('click', resetTreeDefaults);
+document.getElementById('resetTextBtn').addEventListener('click', () => resetTextPositions(true));
 document.getElementById('snowToggle').addEventListener('change', e => { snowOn = e.target.checked; });
 document.getElementById('giftToggle').addEventListener('change', e => { giftsOn = e.target.checked; });
 document.getElementById('giftOpenToggle').addEventListener('change', e => {
@@ -3404,8 +3701,8 @@ function applyCyberPreset() {
   densityFactor = 1;
   heightFactor = 1;
   auroraStrength = 0;
-  snowOn = true; giftsOn = false; giftOpen = false; photosOn = false; autoRotate = true;
-  setAllGiftsOpen(false);
+  snowOn = true; giftsOn = true; giftOpen = true; photosOn = true; autoRotate = true;
+  setAllGiftsOpen(true);
   codeRainOn = false;
   if (codeBtn) codeBtn.textContent = '代码雨：关';
   applyTreeTone();
@@ -3448,6 +3745,9 @@ function resetTreeDefaults() {
   heightFactor = 1; densityFactor = 1; auroraStrength = .58; rotSpeed = .30;
   snowOn = true; giftsOn = true; giftOpen = true; photosOn = true; autoRotate = true;
   setAllGiftsOpen(true);
+  titlePos = null;
+  greetPos = null;
+  applyTextPositions();
   applyTreeTone();
   updateCodeTurns();
   syncToggleControls();
@@ -3465,7 +3765,7 @@ function savePrefs() {
   if (VIEWONLY) return;
   try {
     localStorage.setItem(PREFS_KEY, JSON.stringify({
-      v: 1,
+      v: 2,
       name: greetName,
       theme: (typeof currentKey === 'string' ? currentKey : ''),
       hf: heightFactor, df: densityFactor, aur: auroraStrength, rot: rotSpeed,
@@ -3474,8 +3774,11 @@ function savePrefs() {
       shape: treeShape, tone: treeTone, ornament: ornamentStyle, topper: topperStyle,
       turns: ribbonTurns, ornCount: ornamentFactor,
       font: fontKey,
+      tpos: titlePos, gpos: greetPos,
       musicTrack: music && music.mode === 'builtin' ? music.current : '',
-      musicVol: music ? music.vol : .55
+      musicVol: music ? music.vol : .55,
+      /* 信笺自定义图：控制体积，太大就不写缓存，避免撑爆 localStorage */
+      letterImg: letterCustomSrc && letterCustomSrc.length < 400000 ? letterCustomSrc : ''
     }));
   } catch (e) {}
 }
@@ -3489,11 +3792,15 @@ function restorePrefs() {
   if (typeof p.df === 'number') { densityFactor = p.df; densityRange.value = p.df; densityVal.textContent = p.df.toFixed(2); }
   if (typeof p.aur === 'number') { auroraStrength = p.aur; auroraRange.value = p.aur; auroraVal.textContent = p.aur.toFixed(2); }
   if (typeof p.rot === 'number') { rotSpeed = p.rot; speedRange.value = p.rot; speedVal.textContent = p.rot.toFixed(2); }
-  if (typeof p.snow === 'boolean') { snowOn = p.snow; document.getElementById('snowToggle').checked = p.snow; }
-  if (typeof p.photo === 'boolean') { photosOn = p.photo; document.getElementById('photoToggle').checked = p.photo; }
-  if (typeof p.auto === 'boolean') { autoRotate = p.auto; document.getElementById('autoToggle').checked = p.auto; }
-  if (typeof p.gifts === 'boolean') { giftsOn = p.gifts; document.getElementById('giftToggle').checked = p.gifts; }
-  if (typeof p.giftOpen === 'boolean') {
+  /* 信笺自定义图：上次选的图接着用 */
+  if (typeof p.letterImg === 'string' && p.letterImg.indexOf('data:image/') === 0) setLetterCustomSrc(p.letterImg);
+  /* 这五个功能开关默认常开；旧版本 v1 里被主题预设写成 false，读取时直接忽略 */
+  const keepOn = p.v >= 2;
+  if (keepOn && typeof p.snow === 'boolean') { snowOn = p.snow; document.getElementById('snowToggle').checked = p.snow; }
+  if (keepOn && typeof p.photo === 'boolean') { photosOn = p.photo; document.getElementById('photoToggle').checked = p.photo; }
+  if (keepOn && typeof p.auto === 'boolean') { autoRotate = p.auto; document.getElementById('autoToggle').checked = p.auto; }
+  if (keepOn && typeof p.gifts === 'boolean') { giftsOn = p.gifts; document.getElementById('giftToggle').checked = p.gifts; }
+  if (keepOn && typeof p.giftOpen === 'boolean') {
     giftOpen = p.giftOpen;
     document.getElementById('giftOpenToggle').checked = p.giftOpen;
     setAllGiftsOpen(giftOpen);
@@ -3501,6 +3808,9 @@ function restorePrefs() {
   }
   if (typeof p.name === 'string' && p.name) { syncGreetName(p.name); nameInput.value = greetName; }
   if (typeof p.font === 'string') applyFont(p.font);
+  titlePos = readTextPos(p.tpos);
+  greetPos = readTextPos(p.gpos);
+  applyTextPositions();
   if (typeof p.light === 'number') lightLevel = Math.min(1.5, Math.max(.5, p.light));
   if (typeof p.treeLights === 'number') treeLightFactor = Math.min(1.6, Math.max(.4, p.treeLights));
   if (typeof p.bg === 'string' && BG_STYLES[p.bg]) bgStyle = p.bg;
@@ -3993,775 +4303,6 @@ musicAudio.addEventListener('ended', () => {
   updateMusicUI('');
 });
 
-/* ================= 视觉系统：摄像头隔空手势 =================
-   不联网、不加载任何模型：把画面缩到 80×60，纯像素做启发式识别，约 16fps。
-   张手=圣诞树爆炸成星光；握拳=星光重组；1/2/3=加速旋转 / 放大字体 / 礼盒掉落+祝福语；
-   OK=打开照片。 */
-const sensePanel = document.getElementById('sensePanel');
-const senseVideo = document.getElementById('senseVideo');
-const senseStat = document.getElementById('senseStat');
-const senseOverlay = document.getElementById('senseOverlay');
-const fistGuideEl = document.getElementById('fistGuide');
-let fistGuideT = 0;
-const senseOcx = senseOverlay ? senseOverlay.getContext('2d') : null;
-const senseToastEl = document.getElementById('senseToast');
-let senseToastT = 0;
-function sayShow(text) {
-  if (!senseToastEl) return;
-  senseToastEl.textContent = text;
-  senseToastEl.classList.add('show');
-  clearTimeout(senseToastT);
-  senseToastT = setTimeout(() => senseToastEl.classList.remove('show'), 1800);
-}
-function senseLabel(html) { if (senseStat) senseStat.innerHTML = html; }
-/* 桌面端用 100×75 的掩码：比 80×60 多一半像素，骨架和手指边缘更清楚，16fps 仍很轻 */
-const MW = 100, MH = 75;
-const sense = {
-  on: false, stream: null, raf: 0, lastT: 0,
-  mask: new Uint8Array(MW * MH),
-  okHold: 0, okEmpty: 0, okArmed: true,
-  lastG: '', same: 0, fired: '', empty: 0,
-  cv: document.createElement('canvas'), g: null,
-  mcv: document.createElement('canvas'), mg: null, mimg: null
-};
-sense.cv.width = MW; sense.cv.height = MH;
-sense.g = sense.cv.getContext('2d', { willReadFrequently: true });
-sense.mcv.width = MW; sense.mcv.height = MH;
-sense.mg = sense.mcv.getContext('2d');
-sense.mimg = sense.mg.createImageData(MW, MH);
-
-
-/* ---- 手势动作：都是临时效果，会自己衰减回用户设定 ---- */
-function uiBusy() {
-  return photoViewer.classList.contains('open') || !!document.querySelector('.modal.open');
-}
-function spinTurboOn() {
-  spinTurbo = Math.max(spinTurbo, 3.2);
-  starFlash = Math.max(starFlash, .5);
-  sayShow('1 · 加速旋转');
-}
-let bigTextT = 0;
-function bigTextOn() {
-  document.body.classList.add('bigtext');
-  clearTimeout(bigTextT);
-  bigTextT = setTimeout(() => document.body.classList.remove('bigtext'), 6500);
-  sayShow('2 · 字体放大');
-}
-function dropGiftsAndLetter() {
-  if (giftDropT >= 0) return;
-  if (treeGone) { sayShow('树散了，先握拳收回来'); return; }
-  giftsOn = true;
-  const gt = document.getElementById('giftToggle');
-  if (gt) gt.checked = true;
-  giftDropT = 0;
-  starFlash = Math.max(starFlash, .8);
-  setTimeout(() => openModal('letterModal'), 1050);
-  sayShow('3 · 礼盒掉落，祝福语打开');
-}
-/* 手掌：整棵树炸成无数星光粒子 */
-function explodeTree() {
-  if (treeGone) return;
-  treeGone = true; treeSuck = false;
-  const pal = [sprWhite, sprCyan, sprGold, sprIce, sprBlue];
-  for (let i = 0; i < 680; i++) {
-    const t = Math.pow(random(), .82);
-    const y = treeTop + t * treeH * .98;
-    const spread = (.05 + .30 * t) * scaleX;
-    const a = random() * tau;
-    const rr = (.30 + .70 * random()) * spread;
-    const x = center + Math.cos(a) * rr;
-    const yy = y + Math.sin(a) * spread * .12;
-    const cx = x - center, cy = yy - (treeTop + treeH * .42);
-    const dd = Math.hypot(cx, cy) + 1;
-    const sp = (.20 + random() * .60) * scale;
-    debris.push({
-      x, y: yy,
-      vx: cx / dd * sp + (random() - .5) * scale * .05,
-      vy: cy / dd * sp - scale * (.04 + random() * .10),
-      life: 1, decay: .05 + random() * .07,
-      sz: Math.max(1.2, scale * (.0022 + random() * .003)),
-      spr: pal[(random() * pal.length) | 0]
-    });
-  }
-  starFlash = Math.max(starFlash, 1);
-  rings.push({ x: center, y: treeTop + treeH * .45, t: 0, r: scale });
-  sayShow('手掌 · 圣诞树炸成星光');
-}
-/* 拳头：粒子从四周收拢，按树形落位，最后整树亮起 */
-function reformTree(quiet) {
-  if (treeBuilding) return;
-  treeBuilding = true;
-  const wasGone = treeGone;
-  treeGone = true; treeSuck = false;
-  const pal = [sprWhite, sprCyan, sprGold, sprIce, sprBlue];
-  const n = 1000;
-  const target = () => {
-    const idx = (random() * N) | 0;
-    const a = pAng[idx] + currentRot();
-    const rad = pRad[idx];
-    return {
-      x: center + Math.cos(a) * rad * scaleX,
-      y: treeTop + (pLvl[idx] + pDy[idx] + Math.sin(a) * rad * .11) * scale
-    };
-  };
-  const setAsm = (d, t, durMin, durMax) => {
-    d.asm = 1; d.u = 0; d.dur = durMin + random() * (durMax - durMin);
-    d.delay = random() * .16;
-    d.sx = d.x; d.sy = d.y; d.tx = t.x; d.ty = t.y;
-    d.ang = random() * tau; d.arc = scale * (.03 + random() * .10);
-    d.life = 1;
-  };
-  /* 手掌爆炸留下的粒子直接回收；树本来没炸就新造一批 */
-  const reuse = Math.min(debris.length, n);
-  for (let i = 0; i < reuse; i++) setAsm(debris[i], target(), .85, 1.4);
-  for (let i = reuse; i < n; i++) {
-    const t = target();
-    const a = random() * tau, rr = scale * (.55 + random() * 1.0);
-    debris.push({
-      x: center + Math.cos(a) * rr * 1.1,
-      y: treeTop + treeH * (.08 + random() * .9) + Math.sin(a) * rr * .22,
-      vx: 0, vy: 0, life: 1, decay: 0,
-      sz: Math.max(1.2, scale * (.0022 + random() * .0030)),
-      spr: pal[(random() * pal.length) | 0]
-    });
-    setAsm(debris[debris.length - 1], t, .8, 1.35);
-  }
-  for (let i = n; i < debris.length; i++) setAsm(debris[i], target(), .8, 1.25);
-
-  starFlash = Math.max(starFlash, .45);
-  rings.push({ x: center, y: treeTop + treeH * .45, t: 0, r: scale * .35 });
-  if (!quiet) sayShow(wasGone ? '拳头 · 星光聚成圣诞树' : '拳头 · 粒子聚成圣诞树');
-  treeBuildTimer = setTimeout(() => {
-    treeBuilding = false; treeGone = false; treeSuck = false; debris.length = 0;
-    starFlash = 1;
-    rings.push({ x: center, y: treeTop + treeH * .45, t: 0, r: scale * .9 });
-    burst(center, treeTop + treeH * .4);
-    if (!quiet) sayShow('拳头 · 圣诞树归位');
-  }, 1600);
-}
-/* OK：打开离手最近的那张照片 */
-function gestureOpenPhoto(sx, sy) {
-  if (treeGone) { sayShow('树散了，先握拳收回来'); return; }
-  if (!photosOn || !photoItems.length) { sayShow('先加一张照片，再比 OK'); return; }
-  const r = currentRot();
-  let best = null, bd = 1e9;
-  for (const p of photoItems) {
-    const a = p.ang + r, depth = Math.sin(a);
-    const x = center + Math.cos(a) * p.rad * scaleX + p.ox;
-    const y = treeTop + (p.lvl + depth * p.rad * .11) * scale + p.oy;
-    const d = (x - sx) * (x - sx) + (y - sy) * (y - sy);
-    if (d < bd) { bd = d; best = p; }
-  }
-  openPhotoViewer(best || photoItems[0]);
-  sayShow('OK · 打开照片');
-}
-function fireGesture(g, sx, sy) {
-  if (uiBusy()) return;
-  if (g === 'palm') explodeTree();
-  else if (g === 'fist') reformTree();
-  else if (g === 'f1') spinTurboOn();
-  else if (g === 'f2') bigTextOn();
-  else if (g === 'f3') dropGiftsAndLetter();
-  else if (g === 'ok') gestureOpenPhoto(sx, sy);
-}
-/* 手势 -> 画面状态提示 */
-let lastHit = '';
-function senseHit(name, label) {
-  if (lastHit === name) return;
-  lastHit = name;
-  senseLabel('识别到 <span class="hit">' + label + '</span><br>张手 · 握拳 · 1/2/3 · OK');
-  if (fistGuideEl) {
-    fistGuideEl.classList.toggle('on', name === 'fist');
-    clearTimeout(fistGuideT);
-    fistGuideT = setTimeout(() => fistGuideEl.classList.remove('on'), 1200);
-  }
-  setTimeout(() => { lastHit = ''; }, 1200);
-}
-
-const SENSE_HINT = '整只手放进画面：<b>张手=爆炸</b> · <b>握拳=重组</b> · <b>1/2/3</b> · <b>OK=看照片</b><br>青色手形和骨架 = 已识别';
-
-/* 数手指：在手掌上缘横切两刀，数每刀里“窄柱”的根数——手指细，握拳的圆顶太宽会被排除；
-   两刀取最大值，手歪一点也能数对。0=握拳，1/2/3=数字手势，4 根以上=张开手掌。 */
-function analyzeHand(mask, w, h) {
-  let minX = w, maxX = -1, minY = h, maxY = -1, area = 0;
-  for (let y = 0; y < h; y++) {
-    const row = y * w;
-    for (let x = 0; x < w; x++) {
-      if (!mask[row + x]) continue;
-      area++;
-      if (x < minX) minX = x;
-      if (x > maxX) maxX = x;
-      if (y < minY) minY = y;
-      if (y > maxY) maxY = y;
-    }
-  }
-  if (area < 220 || maxX < 0) return { area, fingers: 0, boxW: 0, boxH: 0, minX: 0, minY: 0, maxX: 0, maxY: 0 };
-  const boxW = maxX - minX + 1;
-  const boxH = maxY - minY + 1;
-  /* 在手掌上缘附近横着切两刀，数这一段里有几根“窄柱”：
-     手指是窄的，握拳只是个圆顶（那一段很宽），会被宽度上限排除。 */
-  const maxRun = Math.max(3, Math.round(boxW * .30));
-  function scan(y) {
-    const out = [];
-    let inR = false, rw = 0, sx = 0;
-    for (let x = minX; x <= maxX; x++) {
-      if (mask[y * w + x]) {
-        if (!inR) { inR = true; rw = 1; sx = x; } else rw++;
-      } else if (inR) {
-        if (rw >= 2 && rw <= maxRun) out.push({ s: sx, e: sx + rw - 1, c: sx + rw / 2 });
-        inR = false; rw = 0;
-      }
-    }
-    if (inR && rw >= 2 && rw <= maxRun) out.push({ s: sx, e: sx + rw - 1, c: sx + rw / 2 });
-    return out;
-  }
-  const y1 = Math.min(maxY, minY + Math.round(boxH * .25));
-  const y2 = Math.min(maxY, minY + Math.round(boxH * .38));
-  const r1 = scan(y1), r2 = scan(y2);
-  const raw = r1.length >= r2.length ? r1 : r2;
-  /* 指甲高光会把一根手指切成两段：两段之间只隔 1–2px 背景的，合并回一根；
-     真正相邻的手指之间至少隔 3px，不会误并。 */
-  const merged = [];
-  for (const r of raw) {
-    const last = merged[merged.length - 1];
-    if (last && r.s - last.e <= 2) {
-      last.e = r.e;
-      last.c = (last.s + last.e) / 2;
-    } else {
-      merged.push({ s: r.s, e: r.e, c: r.c });
-    }
-  }
-  const runs = merged.map(r => r.c);
-  const scanY = r1.length >= r2.length ? y1 : y2;
-  /* 只把“真的伸到上方”的窄柱算成手指：收在掌心的拇指尖虽然也会被横线切到，
-     但它的最高点明显低于其他指尖，不能算进 1/2/3。 */
-  const tipLimit = minY + Math.max(3, Math.round(boxH * .28));
-  const kept = [];
-  for (const xc of runs) {
-    let ty = maxY;
-    const x0 = Math.max(0, Math.round(xc) - 2), x1 = Math.min(w - 1, Math.round(xc) + 2);
-    for (let x = x0; x <= x1; x++) {
-      for (let y = minY; y <= maxY; y++) {
-        if (mask[y * w + x]) { if (y < ty) ty = y; break; }
-      }
-    }
-    if (ty <= tipLimit) kept.push(xc);
-  }
-  const fingers = kept.length;
-  return { area, fingers, boxW, boxH, minX, minY, maxX, maxY, runs: kept, scanY };
-}
-
-/* 手指根数 → 手势名：4 根以上算张开手掌；总根数 = 竖起的指 + 外伸的拇指 */
-function classifyHand(hd) {
-  const n = hd.total != null ? hd.total : hd.fingers;
-  if (n >= 4) return 'palm';
-  if (n >= 1) return 'f' + n;
-  return 'fist';
-}
-
-/* 手掌里被肤色围住的“洞”：OK 手势的那个圈。
-   从画面边界按 8 邻接往里灌背景，灌不到的封闭区域才是洞；
-   再加三道筛：洞要横竖都是圆的、四周一整圈都是肤色（排除手指之间的缝和边缘锯齿）。 */
-function skinHole(mask, w, h) {
-  /* 先把手形膨胀 1px：拇指和食指只是轻轻碰在一起时，掩码上常留 1px 缝，
-     圈就漏气了。膨胀 1px 能补住缝，又不会把 3px 以上的指缝粘死。 */
-  const m2 = new Uint8Array(w * h);
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      if (!mask[y * w + x]) continue;
-      for (let dy = -1; dy <= 1; dy++) {
-        const ny = y + dy;
-        if (ny < 0 || ny >= h) continue;
-        for (let dx = -1; dx <= 1; dx++) {
-          const nx = x + dx;
-          if (nx >= 0 && nx < w) m2[ny * w + nx] = 1;
-        }
-      }
-    }
-  }
-  const seen = new Uint8Array(w * h);
-  const stack = [];
-  const push = i => { if (!m2[i] && !seen[i]) { seen[i] = 1; stack.push(i); } };
-  for (let x = 0; x < w; x++) { push(x); push((h - 1) * w + x); }
-  for (let y = 0; y < h; y++) { push(y * w); push(y * w + w - 1); }
-  while (stack.length) {
-    const i = stack.pop();
-    const x = i % w, y = (i / w) | 0;
-    for (let dy = -1; dy <= 1; dy++) {
-      for (let dx = -1; dx <= 1; dx++) {
-        if (!dx && !dy) continue;
-        const nx = x + dx, ny = y + dy;
-        if (nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
-        push(ny * w + nx);
-      }
-    }
-  }
-  let best = 0;
-  const seen2 = new Uint8Array(w * h);
-  for (let i = 0; i < m2.length; i++) {
-    if (m2[i] || seen[i] || seen2[i]) continue;
-    let cnt = 0, minX = w, maxX = -1, minY = h, maxY = -1;
-    const st2 = [i]; seen2[i] = 1;
-    while (st2.length) {
-      const j = st2.pop();
-      const x = j % w, y = (j / w) | 0;
-      cnt++;
-      if (x < minX) minX = x;
-      if (x > maxX) maxX = x;
-      if (y < minY) minY = y;
-      if (y > maxY) maxY = y;
-      if (x > 0 && !m2[j - 1] && !seen[j - 1] && !seen2[j - 1]) { seen2[j - 1] = 1; st2.push(j - 1); }
-      if (x < w - 1 && !m2[j + 1] && !seen[j + 1] && !seen2[j + 1]) { seen2[j + 1] = 1; st2.push(j + 1); }
-      if (y > 0 && !m2[j - w] && !seen[j - w] && !seen2[j - w]) { seen2[j - w] = 1; st2.push(j - w); }
-      if (y < h - 1 && !m2[j + w] && !seen[j + w] && !seen2[j + w]) { seen2[j + w] = 1; st2.push(j + w); }
-    }
-    if (cnt < 4) continue;
-    const bw = maxX - minX + 1, bh = maxY - minY + 1;
-    if (bw < 2 || bh < 2) continue;
-    const ar = bw / bh;
-    if (ar <= .4 || ar >= 2.5) continue;
-    if (minX < 1 || minY < 1 || maxX >= w - 1 || maxY >= h - 1) continue;
-    let ring = true;
-    for (let x = minX - 1; x <= maxX + 1; x++) {
-      if (!m2[(minY - 1) * w + x] || !m2[(maxY + 1) * w + x]) { ring = false; break; }
-    }
-    if (ring) {
-      for (let y = minY - 1; y <= maxY + 1; y++) {
-        if (!m2[y * w + minX - 1] || !m2[y * w + maxX + 1]) { ring = false; break; }
-      }
-    }
-    if (ring && cnt > best) best = cnt;
-  }
-  return best;
-}
-
-/* 摄像头预览是镜像的，所以 cxp 已经和屏幕左右一致，直接映射即可 */
-function handToScreenN(nx, ny) {
-  const gx = Math.min(1, Math.max(0, (nx - .5) * 1.22 + .5));
-  const gy = Math.min(1, Math.max(0, (ny - .5) * 1.16 + .5));
-  return [gx * W, gy * H];
-}
-function handToScreen(nx, ny) {
-  return handToScreenN(nx / MW, ny / MH);
-}
-
-/* ---- 预览叠加：青色手形轮廓 + 骨架，让桌面端一眼看清识别到的手 ---- */
-function overlaySize() {
-  const ow = senseOverlay.clientWidth || 220, oh = senseOverlay.clientHeight || 165;
-  if (senseOverlay.width !== ow || senseOverlay.height !== oh) {
-    senseOverlay.width = ow; senseOverlay.height = oh;
-  }
-  senseOcx.clearRect(0, 0, ow, oh);
-  return [ow, oh];
-}
-
-/* 手掌中心：对掩码做距离变换，离背景最远的点就是掌心，顺便得到掌心半径 */
-function palmCenter(mask, w, h) {
-  const dt = new Uint16Array(w * h);
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      const i = y * w + x;
-      if (!mask[i]) { dt[i] = 0; continue; }
-      let v = 9999;
-      if (x > 0) v = Math.min(v, dt[i - 1] + 1);
-      if (y > 0) v = Math.min(v, dt[i - w] + 1);
-      if (x > 0 && y > 0) v = Math.min(v, dt[i - w - 1] + 1);
-      if (x < w - 1 && y > 0) v = Math.min(v, dt[i - w + 1] + 1);
-      dt[i] = v;
-    }
-  }
-  let best = 0, bi = 0;
-  for (let y = h - 1; y >= 0; y--) {
-    for (let x = w - 1; x >= 0; x--) {
-      const i = y * w + x;
-      if (!mask[i]) continue;
-      let v = dt[i];
-      if (x < w - 1) v = Math.min(v, dt[i + 1] + 1);
-      if (y < h - 1) v = Math.min(v, dt[i + w] + 1);
-      if (x < w - 1 && y < h - 1) v = Math.min(v, dt[i + w + 1] + 1);
-      if (x > 0 && y < h - 1) v = Math.min(v, dt[i + w - 1] + 1);
-      dt[i] = v;
-      if (v > best) { best = v; bi = i; }
-    }
-  }
-  return { x: (bi % w) + .5, y: ((bi / w) | 0) + .5, r: Math.max(2, best) };
-}
-
-/* 竖起的指尖：沿手的外轮廓上缘找局部最高点（y 最小），比横线切窄柱抗指甲高光 */
-function fingerPeaks(mask, w, h, hd) {
-  const bw = hd.boxW, bh = hd.boxH;
-  if (!bw || !bh) return [];
-  const top = new Int16Array(bw);
-  top.fill(hd.maxY);
-  for (let i = 0; i < bw; i++) {
-    const x = hd.minX + i;
-    for (let y = hd.minY; y <= hd.maxY; y++) {
-      if (mask[y * w + x]) { top[i] = y; break; }
-    }
-  }
-  const sm = new Float32Array(bw);
-  for (let i = 0; i < bw; i++) {
-    sm[i] = (top[Math.max(0, i - 1)] + top[i] * 2 + top[Math.min(bw - 1, i + 1)]) / 4;
-  }
-  const limit = hd.minY + bh * .48;
-  const peaks = [];
-  for (let i = 1; i < bw - 1; i++) {
-    if (sm[i] > sm[i - 1] || sm[i] > sm[i + 1] || sm[i] >= limit) continue;
-    if (peaks.length && i - peaks[peaks.length - 1].i < 5) {
-      if (sm[i] < peaks[peaks.length - 1].y) peaks[peaks.length - 1] = { i, y: sm[i] };
-    } else {
-      peaks.push({ i, y: sm[i] });
-    }
-  }
-  if (!peaks.length) return [];
-  /* 拳头：指节只是浅浅的波浪，峰与峰之间的谷很浅；真手指之间的谷会明显往下掉。
-     单峰时看它比整条上缘高多少，握拳的单个指节隆起不够高。 */
-  if (peaks.length === 1) {
-    let base = 0;
-    for (let i = 0; i < bw; i++) if (sm[i] > base) base = sm[i];
-    if (base - peaks[0].y < bh * .22) return [];
-  } else {
-    let maxGap = 0;
-    for (let i = 1; i < peaks.length; i++) {
-      let valley = 0;
-      for (let j = peaks[i - 1].i; j <= peaks[i].i; j++) if (sm[j] > valley) valley = sm[j];
-      maxGap = Math.max(maxGap, valley - Math.max(peaks[i - 1].y, peaks[i].y));
-    }
-    if (maxGap < bh * .07) return [];
-  }
-  /* 收在掌心的指节也可能冒出一个小峰（中国式 3 的拇指根/无名指指节）：
-     高度明显低于最高指尖的峰，只有在“拇指的另一侧”才算数——那一侧的低峰是短小指。 */
-  let topY = 1e9;
-  for (const p of peaks) if (p.y < topY) topY = p.y;
-  const cx = (hd.minX + hd.maxX) / 2;
-  const tall = peaks.filter(p => {
-    if (p.y <= topY + bh * .18) return true;
-    if (!hd.thumb) return true;
-    return (hd.minX + p.i < cx) !== (hd.thumb.x < cx);
-  });
-  if (!tall.length) return [];
-  return tall.map(p => ({ bx: hd.minX + p.i + .5, by: hd.scanY, x: hd.minX + p.i + .5, y: p.y + .5 }));
-}
-
-/* 外伸的拇指：从掌心向左右两侧打射线，收在掌心里的拇指不会形成长突起 */
-function thumbOut(mask, w, h, pc, hd) {
-  if (!pc) return null;
-  let best = null;
-  const scan = (a0, a1) => {
-    for (let deg = a0; deg <= a1; deg += 3) {
-      const rad = deg * Math.PI / 180;
-      let last = 0;
-      for (let r = 1; r < Math.max(w, h); r++) {
-        const x = Math.round(pc.x + Math.cos(rad) * r);
-        const y = Math.round(pc.y + Math.sin(rad) * r);
-        if (x < 0 || x >= w || y < 0 || y >= h) break;
-        if (mask[y * w + x]) last = r;
-      }
-      if (last > 0 && (!best || last > best.r)) {
-        best = { r: last, x: pc.x + Math.cos(rad) * last, y: pc.y + Math.sin(rad) * last };
-      }
-    }
-  };
-  scan(-28, 28);
-  scan(152, 208);
-  if (!best) return null;
-  if (best.r > Math.max(pc.r * 1.7, hd.boxH * .18) &&
-      best.y > hd.minY + hd.boxH * .16 &&
-      best.y < hd.maxY - hd.boxH * .12) {
-    /* 拇指必须是“细的突起”：在射线中段量垂直厚度。
-       握拳时手的左/右缘只是一个圆鼓包，厚度接近半个手掌，不能算外伸拇指。 */
-    const rad = Math.atan2(best.y - pc.y, best.x - pc.x);
-    const pr = rad + Math.PI / 2;
-    const bx = pc.x + Math.cos(rad) * best.r * .55;
-    const by = pc.y + Math.sin(rad) * best.r * .55;
-    let thick = 1;
-    for (const s of [1, -1]) {
-      for (let t = 1; t < 40; t++) {
-        const x = Math.round(bx + Math.cos(pr) * t * s);
-        const y = Math.round(by + Math.sin(pr) * t * s);
-        if (x < 0 || x >= w || y < 0 || y >= h || !mask[y * w + x]) break;
-        thick++;
-      }
-    }
-    if (thick > Math.max(9, hd.boxH * .32)) return null;
-    return best;
-  }
-  return null;
-}
-
-/* 骨架指尖：直接用“数手指”同一条扫描线找到的指根 x，向上找每根手指的最高点。
-   和手势判定同一套数据，屏幕上显示 2 根就真的是按 2 根算的。 */
-function scanTips(mask, w, h, hd) {
-  const out = [];
-  if (!hd || !hd.runs || !hd.runs.length) return out;
-  for (const xc of hd.runs) {
-    let bx = Math.round(xc), by = hd.maxY;
-    const x0 = Math.max(0, Math.round(xc) - 2), x1 = Math.min(w - 1, Math.round(xc) + 2);
-    for (let x = x0; x <= x1; x++) {
-      for (let y = hd.minY; y <= hd.maxY; y++) {
-        if (mask[y * w + x]) {
-          if (y < by) { by = y; bx = x; }
-          break;
-        }
-      }
-    }
-    if (out.some(p => Math.abs(p.bx - bx) < 3)) continue;
-    out.push({ bx: Math.round(xc), by: hd.scanY, x: bx + .5, y: by + .5 });
-  }
-  return out;
-}
-
-function drawHandOverlay(mask, w, h, hd, pc) {
-  if (!senseOcx || !senseOverlay) return;
-  const sz = overlaySize();
-  const ow = sz[0], oh = sz[1];
-  if (!hd || hd.area < 220 || !pc) return;
-
-  /* 半透明手形：直接把掩码放大铺上去，比画方块轮廓干净 */
-  senseOcx.save();
-  senseOcx.globalAlpha = .42;
-  senseOcx.imageSmoothingEnabled = true;
-  senseOcx.drawImage(sense.mcv, 0, 0, ow, oh);
-  senseOcx.restore();
-
-  const mx = x => x / w * ow, my = y => y / h * oh;
-  const tips = (hd.peaks || []).slice();
-  if (hd.thumb) tips.push({ bx: pc.x, by: pc.y, x: hd.thumb.x, y: hd.thumb.y });
-  sense.tips = tips.map(t => [+t.x.toFixed(1), +t.y.toFixed(1)]);
-  sense.pc = [pc.x, pc.y, pc.r];
-
-  /* 手腕：掌心向下到包围盒底部的一条虚线 */
-  senseOcx.save();
-  senseOcx.lineCap = 'round';
-  senseOcx.setLineDash([3, 3]);
-  senseOcx.strokeStyle = 'rgba(120,220,255,.45)';
-  senseOcx.lineWidth = 1.4;
-  senseOcx.beginPath();
-  senseOcx.moveTo(mx(pc.x), my(pc.y));
-  senseOcx.lineTo(mx(pc.x), my(Math.min(h - 1, hd.maxY)));
-  senseOcx.stroke();
-  senseOcx.restore();
-
-  /* 掌心圆环 */
-  senseOcx.strokeStyle = 'rgba(127,220,255,.7)';
-  senseOcx.lineWidth = 1.5;
-  senseOcx.beginPath();
-  senseOcx.arc(mx(pc.x), my(pc.y), Math.max(5, pc.r / w * ow * 1.05), 0, Math.PI * 2);
-  senseOcx.stroke();
-
-  /* 手指骨架：掌心 → 指根 → 关节 → 指尖；指根来自数手指的扫描线 */
-  if (tips.length) {
-    senseOcx.save();
-    senseOcx.lineCap = 'round';
-    /* 指根之间连一条淡淡的掌弓 */
-    if (tips.length > 1) {
-      senseOcx.strokeStyle = 'rgba(120,220,255,.34)';
-      senseOcx.lineWidth = 1.1;
-      senseOcx.beginPath();
-      senseOcx.moveTo(mx(tips[0].bx), my(tips[0].by));
-      for (let i = 1; i < tips.length; i++) senseOcx.lineTo(mx(tips[i].bx), my(tips[i].by));
-      senseOcx.stroke();
-    }
-    senseOcx.lineWidth = 1.9;
-    senseOcx.strokeStyle = 'rgba(146,232,255,.92)';
-    senseOcx.beginPath();
-    for (const t of tips) {
-      const jx = t.bx + (t.x - t.bx) * .55, jy = t.by + (t.y - t.by) * .55;
-      senseOcx.moveTo(mx(pc.x), my(pc.y));
-      senseOcx.lineTo(mx(t.bx), my(t.by));
-      senseOcx.lineTo(mx(jx), my(jy));
-      senseOcx.lineTo(mx(t.x), my(t.y));
-    }
-    senseOcx.stroke();
-    senseOcx.fillStyle = 'rgba(214,250,255,.95)';
-    for (const t of tips) {
-      const jx = t.bx + (t.x - t.bx) * .55, jy = t.by + (t.y - t.by) * .55;
-      senseOcx.beginPath();
-      senseOcx.arc(mx(t.bx), my(t.by), 1.8, 0, Math.PI * 2);
-      senseOcx.fill();
-      senseOcx.beginPath();
-      senseOcx.arc(mx(jx), my(jy), 2.1, 0, Math.PI * 2);
-      senseOcx.fill();
-      senseOcx.beginPath();
-      senseOcx.arc(mx(t.x), my(t.y), 3.1, 0, Math.PI * 2);
-      senseOcx.fill();
-    }
-    senseOcx.restore();
-  }
-
-  /* 掌心点 */
-  senseOcx.fillStyle = 'rgba(127,220,255,.95)';
-  senseOcx.beginPath();
-  senseOcx.arc(mx(pc.x), my(pc.y), 2.8, 0, Math.PI * 2);
-  senseOcx.fill();
-}
-
-function poseConfirm(gname, sx, sy) {
-  if (gname && gname === sense.lastG) sense.same++;
-  else sense.same = 1;
-  sense.lastG = gname;
-  if (!gname) {
-    sense.empty++;
-    if (sense.empty >= 2) { sense.same = 0; sense.fired = ''; }
-    return;
-  }
-  sense.empty = 0;
-  if (sense.same >= 2 && sense.fired !== gname) {
-    sense.fired = gname;
-    const label = { palm: '张开手掌', fist: '握拳', f1: '1', f2: '2', f3: '3' }[gname] || '';
-    senseHit(gname, label);
-    fireGesture(gname, sx, sy);
-  }
-}
-function okConfirm(sx, sy) {
-  sense.okEmpty = 0;
-  if (!sense.okArmed) return;
-  sense.okHold++;
-  if (sense.okHold >= 2) {
-    sense.okHold = 0;
-    sense.okArmed = false;
-    senseHit('ok', 'OK');
-    fireGesture('ok', sx, sy);
-  }
-}
-function okRelease() {
-  sense.okHold = 0;
-  sense.okEmpty++;
-  if (sense.okEmpty >= 3) sense.okArmed = true;
-}
-
-function senseLoop(ts) {
-  if (!sense.on) return;
-  sense.raf = requestAnimationFrame(senseLoop);
-  senseTick(ts);
-}
-
-function senseTick(ts) {
-  if (!sense.on) return;
-  if (document.hidden) return;
-  if (ts - sense.lastT < 62) return;
-  sense.lastT = ts;
-  const w = MW, h = MH;
-  const v = senseVideo;
-  if (!v || v.readyState < 2 || !v.videoWidth) return;
-  const g = sense.g;
-  g.save();
-  g.translate(w, 0); g.scale(-1, 1);
-  g.drawImage(v, 0, 0, w, h);
-  g.restore();
-  let d;
-  try { d = g.getImageData(0, 0, w, h).data; } catch (e) { return; }
-
-  let cnt = 0, sumX = 0, sumY = 0;
-  const mask = sense.mask;
-  const md = sense.mimg.data;
-  for (let y = 0; y < h; y++) {
-    const row = y * w;
-    for (let x = 0; x < w; x++) {
-      const i = (row + x) * 4;
-      const r = d[i], gg = d[i + 1], b = d[i + 2];
-      const mx = Math.max(r, gg, b), mn = Math.min(r, gg, b);
-      const skin = r > 92 && gg > 38 && b > 18 && mx - mn > 14 && r - gg > 12 && r > b;
-      mask[row + x] = skin ? 1 : 0;
-      if (skin) {
-        cnt++; sumX += x; sumY += y;
-        md[i] = 88; md[i + 1] = 216; md[i + 2] = 255; md[i + 3] = 150;
-      } else {
-        md[i + 3] = 0;
-      }
-    }
-  }
-  sense.mg.putImageData(sense.mimg, 0, 0);
-
-  const area = cnt;
-  const cxp = cnt ? sumX / cnt : 0;
-  const cyp = cnt ? sumY / cnt : 0;
-  let hd = area > 220 ? analyzeHand(mask, w, h) : null;
-  let pc = null;
-  if (hd) {
-    pc = palmCenter(mask, w, h);
-    hd.thumb = thumbOut(mask, w, h, pc, hd);
-    hd.peaks = fingerPeaks(mask, w, h, hd);
-    hd.fingers = hd.runs.length ? hd.peaks.length : 0;
-    /* 一根竖指都没有时，侧边鼓包一定是握拳的拇指根，不是外伸拇指；
-       只有已经数到竖起的手指，才需要再判外伸拇指（中国式 3）。 */
-    if (!hd.fingers) hd.thumb = null;
-    hd.total = hd.fingers + (hd.thumb ? 1 : 0);
-  }
-
-  /* 预览：半透明手形 + 掌心 + 五指骨架（掩码已经是镜像好的，直接铺） */
-  drawHandOverlay(mask, w, h, hd, pc);
-  const pos = handToScreen(cxp, cyp);
-
-  /* ---- OK：手掌里有一个封闭的小洞（拇指食指圈出来的圈） ---- */
-  const hole = (area > 230 && area < 4100) ? skinHole(mask, w, h) : 0;
-  /* 真 OK 是“拇指圈 + 另外几根手指伸着”；只伸 1 根手指时指缝也可能成洞，必须挡掉。
-     圈本身已经把 OK 和 1/2/3/张手区分开，2 根以上竖指就够。 */
-  const okNow = hole >= 8 && hole <= 270 && hd && hd.fingers >= 2;
-  if (okNow) okConfirm(pos[0], pos[1]);
-  else okRelease();
-
-  /* ---- 数手指：0=握拳，1/2/3=数字手势，4 及以上=张开手掌 ---- */
-  let gname = '';
-  if (!okNow && hd && area > 390) gname = classifyHand(hd);
-  poseConfirm(gname, pos[0], pos[1]);
-}
-
-async function startSense() {
-  if (!sensePanel) return;
-  if (sense.pending || sense.on) return;
-  sense.pending = true;
-  sensePanel.classList.add('open');
-  senseLabel('正在打开摄像头…');
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    senseLabel('这个浏览器不支持摄像头，换 Chrome / Edge 试试');
-    sense.pending = false;
-    return;
-  }
-  try {
-    sense.stream = await navigator.mediaDevices.getUserMedia({
-      audio: false,
-      video: { width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 30 }, facingMode: 'user' }
-    });
-  } catch (err) {
-    const n = err && err.name ? err.name : '未知错误';
-    senseLabel('摄像头没打开：' + n + '<br>点地址栏左边的摄像机图标允许访问');
-    sense.pending = false;
-    return;
-  }
-  senseVideo.srcObject = sense.stream;
-  try { await senseVideo.play(); } catch (e) {}
-  sense.on = true;
-  sense.okHold = 0; sense.okEmpty = 0; sense.okArmed = true;
-  sense.lastG = ''; sense.same = 0; sense.fired = ''; sense.empty = 0;
-  senseLabel(SENSE_HINT);
-  if (!sense.on) { sense.pending = false; return; }
-  sense.pending = false;
-  sense.raf = requestAnimationFrame(senseLoop);
-}
-function stopSense() {
-  sense.on = false;
-  sense.pending = false;
-  sense.okHold = 0; sense.okEmpty = 0;
-  if (sense.raf) cancelAnimationFrame(sense.raf);
-  sense.raf = 0;
-  if (sense.stream) {
-    sense.stream.getTracks().forEach(t => t.stop());
-    sense.stream = null;
-  }
-  if (senseVideo) senseVideo.srcObject = null;
-  if (senseOcx && senseOverlay) senseOcx.clearRect(0, 0, senseOverlay.width, senseOverlay.height);
-  if (sensePanel) sensePanel.classList.remove('open');
-}
-const senseBtnEl = document.getElementById('senseBtn');
-if (senseBtnEl) senseBtnEl.addEventListener('click', () => { sense.on ? stopSense() : startSense(); });
-const shareSenseBtnEl = document.getElementById('shareSenseBtn');
-if (shareSenseBtnEl) shareSenseBtnEl.addEventListener('click', () => { sense.on ? stopSense() : startSense(); });
-const senseCloseEl = document.getElementById('senseClose');
-if (senseCloseEl) senseCloseEl.addEventListener('click', stopSense);
-const senseAgainEl = document.getElementById('senseAgain');
-if (senseAgainEl) senseAgainEl.addEventListener('click', () => { stopSense(); startSense(); });
-addEventListener('beforeunload', stopSense);
 
 function saveCanvas(c, filename) {
   if (!c.toBlob) {
@@ -4856,8 +4397,15 @@ async function collectShareState() {
     topper: topperStyle,
     turns: ribbonTurns,
     ornCount: ornamentFactor,
+    textTitle: titlePos,
+    textGreet: greetPos,
+    giftWish: (giftWish.value || '').trim(),
     music: await collectMusicForShare(),
     view: 'only',
+    giftFrames: gateFrames.map(f => f.src),
+    giftFrameMs: gateFrameMs,
+    giftFit: gateFit,
+    giftUi: gateUiOn,
     photos: photoItems.map(p => ({
       src: photoToDataURL(p, 880),
       cap: p.cap, no: p.no,
@@ -4905,9 +4453,6 @@ async function exportShareHTML() {
       + '.viewonly canvas{cursor:default}';
     headEl.appendChild(stl);
   }
-  /* 体感面板如果导出时正开着，先合上；分享版仍允许从右下角“体感”按钮打开 */
-  const spEl = clone.querySelector('#sensePanel');
-  if (spEl) { spEl.classList.remove('open'); spEl.removeAttribute('style'); }
   /* 分享版的音频由 __SHARE__ 里的 dataURL 在开箱时注入，静态文件里不写 src */
   const auEl = clone.querySelector('#musicAudio');
   if (auEl) { auEl.removeAttribute('src'); auEl.removeAttribute('autoplay'); auEl.setAttribute('style', 'display:none'); }
@@ -4920,6 +4465,9 @@ async function exportShareHTML() {
   if (pgEl) pgEl.innerHTML = '';
   const lbEl = clone.querySelector('#letterPhotoBox');
   if (lbEl) { lbEl.innerHTML = 'Merry Christmas'; lbEl.removeAttribute('style'); }
+  /* 礼盒编辑器只属于编辑页：分享文件里删掉整个面板，避免逐帧缩略图重复占体积 */
+  const gmEl = clone.querySelector('#gateModal');
+  if (gmEl) gmEl.remove();
   const cvEl = clone.querySelector('canvas');
   if (cvEl) { cvEl.removeAttribute('width'); cvEl.removeAttribute('height'); cvEl.removeAttribute('style'); }
   let html = '<!DOCTYPE html>\n' + clone.outerHTML;
@@ -4944,6 +4492,280 @@ function bindShareBtns() {
   }
 }
 bindShareBtns();
+
+/* ================= 编辑页：开场礼盒逐帧编辑器 ================= */
+const gateFileInput = document.getElementById('gateFileInput');
+const gateFrameList = document.getElementById('gateFrameList');
+const gatePreviewBox = document.getElementById('gatePreviewBox');
+const gatePreviewImg = document.getElementById('gatePreviewImg');
+const gatePreviewEmpty = document.getElementById('gatePreviewEmpty');
+const gatePreviewTag = document.getElementById('gatePreviewTag');
+const gatePreviewBtn = document.getElementById('gatePreviewBtn');
+const gateClearBtn = document.getElementById('gateClearBtn');
+const gateFrameMsRange = document.getElementById('gateFrameMsRange');
+const gateFrameMsVal = document.getElementById('gateFrameMsVal');
+const gateFitRow = document.getElementById('gateFitRow');
+const gateUiToggle = document.getElementById('gateUiToggle');
+const gateMeta = document.getElementById('gateMeta');
+const gateShareBtn = document.getElementById('gateShareBtn');
+let gatePreviewTimer = 0;
+let gatePreviewIndex = -1;
+
+function gateFramesChars() {
+  return gateFrames.reduce((n, f) => n + (f.src ? f.src.length : 0), 0);
+}
+function gateSizeLabel(chars) {
+  const bytes = Math.round(chars * .75);
+  return bytes >= 1048576 ? (bytes / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(bytes / 1024)) + ' KB';
+}
+function updateGateMeta(extra) {
+  if (!gateMeta) return;
+  const n = gateFrames.length;
+  if (!n) {
+    gateMeta.textContent = '未添加帧 · 使用默认粒子礼盒';
+    return;
+  }
+  const secs = (n * gateFrameMs / 1000).toFixed(1);
+  gateMeta.textContent = '共 ' + n + ' 帧 · 约 ' + gateSizeLabel(gateFramesChars())
+    + ' · 播完约 ' + secs + ' 秒' + (extra ? ' · ' + extra : '');
+}
+function stopGatePreview() {
+  if (gatePreviewTimer) { clearTimeout(gatePreviewTimer); gatePreviewTimer = 0; }
+  gatePreviewIndex = -1;
+  if (gatePreviewBtn) gatePreviewBtn.textContent = '预览逐帧';
+  if (gateFrameList) gateFrameList.querySelectorAll('.gate-frame-card.playing').forEach(c => c.classList.remove('playing'));
+}
+function persistGateFrames() {
+  if (VIEWONLY) return true;
+  try {
+    localStorage.setItem(GATE_FRAME_KEY, JSON.stringify({
+      v: 1, ms: gateFrameMs, fit: gateFit, ui: gateUiOn,
+      frames: gateFrames.map(f => ({ src: f.src, name: f.name, w: f.w, h: f.h }))
+    }));
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+function commitGateFrames() {
+  const ok = persistGateFrames();
+  renderGateFrames();
+  if (!ok) updateGateMeta('帧较多，刷新后不记忆；打包仍会带走');
+}
+function gateReadFrame(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const maxSide = 1280;
+        const k = Math.min(1, maxSide / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+        const w = Math.max(1, Math.round((img.naturalWidth || 1) * k));
+        const h = Math.max(1, Math.round((img.naturalHeight || 1) * k));
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        const g = c.getContext('2d');
+        g.clearRect(0, 0, w, h);
+        g.drawImage(img, 0, 0, w, h);
+        let src = c.toDataURL('image/webp', .86);
+        if (!/^data:image\/webp/.test(src)) src = c.toDataURL('image/png');
+        resolve({ src, name: file.name || 'frame', w, h });
+      } catch (err) {
+        reject(err);
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('图片读取失败')); };
+    img.src = url;
+  });
+}
+function renderGateFrames() {
+  if (!gateFrameList) return;
+  stopGatePreview();
+  if (gateUiToggle) gateUiToggle.checked = gateUiOn;
+  gateFrameList.innerHTML = '';
+  if (!gateFrames.length) {
+    const empty = document.createElement('div');
+    empty.className = 'gate-frame-empty';
+    empty.textContent = '逐帧图会按顺序排列在这里 · 最多 ' + GATE_FRAME_MAX + ' 帧';
+    gateFrameList.appendChild(empty);
+    gatePreviewBox.classList.remove('has');
+    gatePreviewImg.removeAttribute('src');
+    gatePreviewTag.textContent = '默认粒子礼盒';
+    gatePreviewBtn.disabled = true;
+    gateClearBtn.disabled = true;
+    updateGateMeta();
+    return;
+  }
+  gatePreviewBtn.disabled = false;
+  gateClearBtn.disabled = false;
+  gatePreviewBox.classList.add('has');
+  gatePreviewImg.src = gateFrames[0].src;
+  gatePreviewTag.textContent = '逐帧礼盒 · ' + gateFrames.length + ' 帧';
+  updateGateMeta();
+  gateFrames.forEach((f, i) => {
+    const card = document.createElement('div');
+    card.className = 'gate-frame-card';
+    const im = document.createElement('img');
+    im.src = f.src;
+    im.alt = f.name || ('第 ' + (i + 1) + ' 帧');
+    im.title = '点击预览这一帧';
+    im.addEventListener('click', () => {
+      stopGatePreview();
+      gatePreviewImg.src = f.src;
+      gatePreviewTag.textContent = '第 ' + (i + 1) + ' / ' + gateFrames.length + ' 帧';
+    });
+    const info = document.createElement('div');
+    info.className = 'gate-frame-info';
+    const name = document.createElement('div');
+    name.className = 'gate-frame-name';
+    name.textContent = String(i + 1).padStart(2, '0') + ' · ' + (f.name || 'frame');
+    name.title = f.name || '';
+    const ops = document.createElement('div');
+    ops.className = 'gate-frame-ops';
+    const left = document.createElement('button');
+    left.type = 'button'; left.textContent = '←'; left.title = '前移'; left.disabled = i === 0;
+    left.addEventListener('click', () => {
+      if (i < 1) return;
+      [gateFrames[i - 1], gateFrames[i]] = [gateFrames[i], gateFrames[i - 1]];
+      commitGateFrames();
+    });
+    const right = document.createElement('button');
+    right.type = 'button'; right.textContent = '→'; right.title = '后移'; right.disabled = i === gateFrames.length - 1;
+    right.addEventListener('click', () => {
+      if (i >= gateFrames.length - 1) return;
+      [gateFrames[i + 1], gateFrames[i]] = [gateFrames[i], gateFrames[i + 1]];
+      commitGateFrames();
+    });
+    const del = document.createElement('button');
+    del.type = 'button'; del.textContent = '×'; del.title = '删除这一帧';
+    del.addEventListener('click', () => {
+      gateFrames.splice(i, 1);
+      commitGateFrames();
+    });
+    ops.append(left, right, del);
+    info.append(name, ops);
+    card.append(im, info);
+    gateFrameList.appendChild(card);
+  });
+}
+function playGatePreview() {
+  if (!gateFrames.length) return;
+  if (gatePreviewTimer) { stopGatePreview(); return; }
+  let i = 0;
+  gatePreviewBtn.textContent = '停止预览';
+  const step = () => {
+    if (i >= gateFrames.length) {
+      gatePreviewTimer = setTimeout(() => {
+        stopGatePreview();
+        if (gateFrames.length) {
+          gatePreviewImg.src = gateFrames[0].src;
+          gatePreviewTag.textContent = '逐帧礼盒 · ' + gateFrames.length + ' 帧';
+        }
+      }, Math.max(180, gateFrameMs * 1.4));
+      return;
+    }
+    gatePreviewIndex = i;
+    gatePreviewImg.src = gateFrames[i].src;
+    gatePreviewTag.textContent = '预览 ' + (i + 1) + ' / ' + gateFrames.length;
+    if (gateFrameList) {
+      gateFrameList.querySelectorAll('.gate-frame-card').forEach((c, k) => c.classList.toggle('playing', k === i));
+    }
+    i++;
+    gatePreviewTimer = setTimeout(step, gateFrameMs);
+  };
+  step();
+}
+async function addGateFiles(files) {
+  const list = Array.from(files || []).filter(f => /^image\//.test(f.type || ''));
+  list.sort((a, b) => String(a.name).localeCompare(String(b.name), 'zh-CN', { numeric: true, sensitivity: 'base' }));
+  if (!list.length) return;
+  for (const file of list) {
+    if (gateFrames.length >= GATE_FRAME_MAX) {
+      alert('最多 ' + GATE_FRAME_MAX + ' 帧；先把不需要的帧删掉再添加。');
+      break;
+    }
+    try {
+      const frame = await gateReadFrame(file);
+      if (gateFramesChars() + frame.src.length > GATE_FRAME_MAX_CHARS) {
+        alert('逐帧图片总量超过 ' + gateSizeLabel(GATE_FRAME_MAX_CHARS) + '，打包文件会过大。\n先删掉一些帧，或把图片压小后再试。');
+        break;
+      }
+      gateFrames.push(frame);
+    } catch (e) {
+      alert('有一张图片读取失败：' + (file.name || '未知文件'));
+    }
+  }
+  if (gateFileInput) gateFileInput.value = '';
+  commitGateFrames();
+}
+if (gateFileInput) {
+  gateFileInput.addEventListener('change', () => addGateFiles(gateFileInput.files));
+}
+if (gatePreviewBtn) gatePreviewBtn.addEventListener('click', playGatePreview);
+if (gateClearBtn) gateClearBtn.addEventListener('click', () => {
+  if (!gateFrames.length) return;
+  gateFrames = [];
+  gateUiOn = false;
+  if (gateUiToggle) gateUiToggle.checked = false;
+  commitGateFrames();
+});
+if (gateFrameMsRange) {
+  gateFrameMsRange.addEventListener('input', () => {
+    gateFrameMs = Math.min(500, Math.max(20, parseInt(gateFrameMsRange.value, 10) || 90));
+    gateFrameMsVal.textContent = gateFrameMs + 'ms';
+    updateGateMeta();
+    persistGateFrames();
+  });
+}
+if (gateFitRow) {
+  gateFitRow.addEventListener('click', e => {
+    const btn = e.target.closest('button[data-fit]');
+    if (!btn) return;
+    gateFit = btn.dataset.fit === 'contain' ? 'contain' : 'cover';
+    setSegActive(gateFitRow, 'data-fit', gateFit);
+    persistGateFrames();
+  });
+}
+if (gateUiToggle) {
+  gateUiToggle.addEventListener('change', () => {
+    gateUiOn = !!gateUiToggle.checked;
+    persistGateFrames();
+  });
+}
+const gateOpenBtn = document.getElementById('gateOpenBtn');
+if (gateOpenBtn) gateOpenBtn.addEventListener('click', () => {
+  renderGateFrames();
+  openModal('gateModal');
+});
+if (gateShareBtn) gateShareBtn.addEventListener('click', async () => {
+  persistGateFrames();
+  closeModal('gateModal');
+  await exportShareHTML();
+});
+function restoreGateFrames() {
+  if (VIEWONLY) return;
+  try {
+    const raw = localStorage.getItem(GATE_FRAME_KEY);
+    if (raw) {
+      const data = JSON.parse(raw);
+      if (data && Array.isArray(data.frames)) {
+        gateFrames = data.frames.filter(f => f && typeof f.src === 'string' && /^data:image\//.test(f.src))
+          .slice(0, GATE_FRAME_MAX)
+          .map(f => ({ src: f.src, name: f.name || 'frame', w: f.w || 0, h: f.h || 0 }));
+      }
+      if (typeof data.ms === 'number') gateFrameMs = Math.min(500, Math.max(20, data.ms));
+      if (data.fit === 'contain' || data.fit === 'cover') gateFit = data.fit;
+      if (typeof data.ui === 'boolean') gateUiOn = data.ui;
+    }
+  } catch (e) {}
+  if (gateFrameMsRange) gateFrameMsRange.value = gateFrameMs;
+  if (gateFrameMsVal) gateFrameMsVal.textContent = gateFrameMs + 'ms';
+  if (gateFitRow) setSegActive(gateFitRow, 'data-fit', gateFit);
+  if (gateUiToggle) gateUiToggle.checked = gateUiOn;
+  renderGateFrames();
+}
 
 function wrapText(g, text, x, y, maxW, lh) {
   const chars = Array.from(text.replace(/\r/g, ''));
@@ -5011,8 +4833,11 @@ document.getElementById('exportLetterBtn').addEventListener('click', () => {
   g.fillRect(108, 322, 344, 404);
   g.restore();
   const p = photoItems[0];
+  const cimg = letterCustomImg && letterCustomImg.complete && letterCustomImg.naturalWidth ? letterCustomImg : null;
   const ix = 124, iy = 338, iw = 312, ih = 312;
-  if (p) {
+  if (cimg) {
+    try { drawCover(g, cimg, ix, iy, iw, ih); } catch (e) { g.fillStyle = '#152a3b'; g.fillRect(ix, iy, iw, ih); }
+  } else if (p) {
     try { drawCover(g, p.img, ix, iy, iw, ih); } catch (e) { g.fillStyle = '#152a3b'; g.fillRect(ix, iy, iw, ih); }
   } else {
     const tg = g.createLinearGradient(ix, iy, ix + iw, iy + ih);
@@ -5033,7 +4858,7 @@ document.getElementById('exportLetterBtn').addEventListener('click', () => {
   g.fillStyle = '#4b463d';
   g.font = '14px Georgia,serif';
   g.textAlign = 'center';
-  g.fillText('冬夜来信 · 2026.12.25', 280, 700);
+  g.fillText((cimg ? '自定义图' : '冬夜来信') + ' · 2026.12.25', 280, 700);
 
   /* 右侧正文 */
   g.textAlign = 'left';
@@ -5090,7 +4915,8 @@ const GATE = {
   opening: false, openAt: 0, done: false, revealed: false,
   W: 0, H: 0, dpr: 1, S: 1, cx: 0, cy: 0,
   px: 0, py: 0, parts: [], stars: [],
-  ang: 0, tilt: 0, bob: 0, lidK: 0, open: 0
+  ang: 0, tilt: 0, bob: 0, lidK: 0, open: 0,
+  custom: [], customIndex: 0, frameMs: 90, fit: 'cover'
 };
 const GATE_BOX = { w: .96, h: .62, d: .70 };
 
@@ -5203,11 +5029,89 @@ function gateResize() {
   GATE.S = Math.min(GATE.W * .55, GATE.H * .455);
   GATE.cx = GATE.W * .5;
   GATE.cy = GATE.H * .47;
+  if (GATE.custom.length) {
+    gateDrawCustom(GATE.customIndex);
+    return;
+  }
   if (!GATE.stars.length) {
     for (let i = 0; i < 110; i++) {
       GATE.stars.push({ x: random(), y: random(), ph: random() * tau, sz: .4 + random() * 1.7 });
     }
   }
+}
+/* 自定义逐帧礼盒：把上传的帧按 cover / contain 画进同一个画布 */
+function gateDrawCustom(index) {
+  const g = GATE.c;
+  if (!g) return;
+  const W = GATE.W, H = GATE.H;
+  g.setTransform(GATE.dpr, 0, 0, GATE.dpr, 0, 0);
+  g.clearRect(0, 0, W, H);
+  g.globalCompositeOperation = 'source-over';
+  g.globalAlpha = 1;
+  g.fillStyle = '#03060f';
+  g.fillRect(0, 0, W, H);
+  const f = GATE.custom[index] || GATE.custom[0];
+  const img = f && f.img;
+  if (!img || !img.complete || !img.naturalWidth) {
+    const halo = g.createRadialGradient(W * .5, H * .5, 0, W * .5, H * .5, Math.max(W, H) * .5);
+    halo.addColorStop(0, 'rgba(90,180,220,.10)');
+    halo.addColorStop(1, 'rgba(3,6,15,0)');
+    g.fillStyle = halo;
+    g.fillRect(0, 0, W, H);
+    return;
+  }
+  const iw = img.naturalWidth, ih = img.naturalHeight;
+  const scale = GATE.fit === 'contain'
+    ? Math.min(W / iw, H / ih)
+    : Math.max(W / iw, H / ih);
+  const dw = iw * scale, dh = ih * scale;
+  g.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+}
+function gateLoadCustomFrames() {
+  GATE.custom.forEach((f, i) => {
+    const img = new Image();
+    f.img = img;
+    img.onload = () => {
+      if (!GATE.opening) {
+        GATE.customIndex = Math.min(GATE.customIndex, GATE.custom.length - 1);
+        gateDrawCustom(GATE.customIndex);
+      }
+    };
+    img.onerror = () => { f.img = null; };
+    img.src = f.src;
+  });
+}
+function gatePlayCustom() {
+  const total = GATE.custom.length;
+  if (!total) return;
+  const ms = Math.max(20, Math.min(500, GATE.frameMs || 90));
+  const start = performance.now();
+  const step = now => {
+    const idx = Math.min(total - 1, Math.max(0, Math.floor((now - start) / ms)));
+    if (idx !== GATE.customIndex) {
+      GATE.customIndex = idx;
+      gateDrawCustom(idx);
+    }
+    if (now - start < ms * total) {
+      requestAnimationFrame(step);
+      return;
+    }
+    setTimeout(() => {
+      GATE.done = true;
+      GATE.on = false;
+      if (GATE.el) {
+        GATE.el.classList.add('fading');
+        setTimeout(() => {
+          GATE.el.classList.add('done');
+          startTreeReveal();
+        }, 420);
+      } else {
+        startTreeReveal();
+      }
+    }, 110);
+  };
+  gateDrawCustom(0);
+  requestAnimationFrame(step);
 }
 function gateProject(p, lidK, open) {
   let x = p.x, y = p.y, z = p.z;
@@ -5431,6 +5335,56 @@ function gateLoop(now) {
   gateDrawFrame(t, open);
   GATE.raf = requestAnimationFrame(gateLoop);
 }
+/* 开箱时把主树重新聚起来；这也让分享版保留原来的“树从星光里长出来”效果 */
+function reformTree(quiet) {
+  if (treeBuilding) return;
+  treeBuilding = true;
+  const wasGone = treeGone;
+  treeGone = true; treeSuck = false;
+  const pal = [sprWhite, sprCyan, sprGold, sprIce, sprBlue];
+  const n = 1000;
+  const target = () => {
+    const idx = (random() * N) | 0;
+    const a = pAng[idx] + currentRot();
+    const rad = pRad[idx];
+    return {
+      x: center + Math.cos(a) * rad * scaleX,
+      y: treeTop + (pLvl[idx] + pDy[idx] + Math.sin(a) * rad * .11) * scale
+    };
+  };
+  const setAsm = (d, t, durMin, durMax) => {
+    d.asm = 1; d.u = 0; d.dur = durMin + random() * (durMax - durMin);
+    d.delay = random() * .16;
+    d.sx = d.x; d.sy = d.y; d.tx = t.x; d.ty = t.y;
+    d.ang = random() * tau; d.arc = scale * (.03 + random() * .10);
+    d.life = 1;
+  };
+  /* 手掌爆炸留下的粒子直接回收；树本来没炸就新造一批 */
+  const reuse = Math.min(debris.length, n);
+  for (let i = 0; i < reuse; i++) setAsm(debris[i], target(), .85, 1.4);
+  for (let i = reuse; i < n; i++) {
+    const t = target();
+    const a = random() * tau, rr = scale * (.55 + random() * 1.0);
+    debris.push({
+      x: center + Math.cos(a) * rr * 1.1,
+      y: treeTop + treeH * (.08 + random() * .9) + Math.sin(a) * rr * .22,
+      vx: 0, vy: 0, life: 1, decay: 0,
+      sz: Math.max(1.2, scale * (.0022 + random() * .0030)),
+      spr: pal[(random() * pal.length) | 0]
+    });
+    setAsm(debris[debris.length - 1], t, .8, 1.35);
+  }
+  for (let i = n; i < debris.length; i++) setAsm(debris[i], target(), .8, 1.25);
+
+  starFlash = Math.max(starFlash, .45);
+  rings.push({ x: center, y: treeTop + treeH * .45, t: 0, r: scale * .35 });
+  treeBuildTimer = setTimeout(() => {
+    treeBuilding = false; treeGone = false; treeSuck = false; debris.length = 0;
+    starFlash = 1;
+    rings.push({ x: center, y: treeTop + treeH * .45, t: 0, r: scale * .9 });
+    burst(center, treeTop + treeH * .4);
+  }, 1600);
+}
 function startTreeReveal() {
   if (!GATE.revealed) {
     GATE.revealed = true;
@@ -5440,13 +5394,22 @@ function startTreeReveal() {
       lastFrame = undefined;
       frame = requestAnimationFrame(animate);
     }
-    reformTree(true);
+    /* 打开开场礼盒后，播放和直接打开网页完全一致的那套入场动画 */
+    replayIntro();
     document.body.classList.add('tree-coming');
-    setTimeout(() => {
-      document.body.classList.remove('tree-coming');
-      const b = document.getElementById('shareSenseBtn');
-      if (b) b.classList.add('ready');
-    }, 1650);
+    setTimeout(() => { document.body.classList.remove('tree-coming'); }, 1650);
+    /* 入场动画播完，树站稳，再让写了多少句就掉多少个礼盒 */
+    const waitDrop = () => {
+      if (introAge() < INTRO_END + .3) { setTimeout(waitDrop, 240); return; }
+      if (!VIEWONLY) return;
+      let tries = 12;
+      const tryDrop = () => {
+        if (dropGiftsToGround() || --tries <= 0) return;
+        setTimeout(tryDrop, 200);
+      };
+      tryDrop();
+    };
+    setTimeout(waitDrop, 300);
   }
 }
 function gateOpen() {
@@ -5455,7 +5418,22 @@ function gateOpen() {
   GATE.openAt = performance.now();
   if (GATE.el) GATE.el.classList.add('opening');
   try { playShareMusic(); } catch (e) {}
+  if (GATE.custom.length) {
+    gatePlayCustom();
+    return;
+  }
   setTimeout(startTreeReveal, 430);
+}
+function gateBindEvents() {
+  if (!GATE.el) return;
+  addEventListener('resize', gateResize);
+  GATE.el.addEventListener('click', gateOpen);
+  GATE.el.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+      e.preventDefault();
+      gateOpen();
+    }
+  });
 }
 function initGiftGate() {
   if (!VIEWONLY) return;
@@ -5465,7 +5443,30 @@ function initGiftGate() {
   GATE.el = el;
   GATE.cv = cv;
   GATE.c = cv.getContext('2d');
+  /* 分享文件里带了逐帧礼盒：优先播放作者的帧序列 */
+  const shareFrames = SHARE && Array.isArray(SHARE.giftFrames)
+    ? SHARE.giftFrames.filter(src => typeof src === 'string' && /^data:image\//.test(src)).slice(0, 48)
+    : [];
+  if (shareFrames.length) {
+    GATE.custom = shareFrames.map(src => ({ src, img: null }));
+    GATE.frameMs = typeof SHARE.giftFrameMs === 'number' ? Math.min(500, Math.max(20, SHARE.giftFrameMs)) : 90;
+    GATE.fit = SHARE.giftFit === 'contain' ? 'contain' : 'cover';
+    if (!SHARE.giftUi) el.classList.add('custom-clean');
+  }
   gateResize();
+  gateBindEvents();
+  if (GATE.custom.length) {
+    GATE.on = true;
+    GATE.start = performance.now();
+    /* 礼盒盖着的时候主树不用每帧重绘，省电；开箱后 startTreeReveal 会重新启动 */
+    if (frame !== undefined) {
+      cancelAnimationFrame(frame);
+      frame = undefined;
+      lastFrame = undefined;
+    }
+    gateLoadCustomFrames();
+    return;
+  }
   gateBuildParticles();
   GATE.on = true;
   GATE.start = performance.now();
@@ -5475,18 +5476,10 @@ function initGiftGate() {
     frame = undefined;
     lastFrame = undefined;
   }
-  addEventListener('resize', gateResize);
   addEventListener('pointermove', e => {
     GATE.px = (e.clientX / Math.max(1, innerWidth) - .5);
     GATE.py = (e.clientY / Math.max(1, innerHeight) - .5);
   }, { passive: true });
-  el.addEventListener('click', gateOpen);
-  el.addEventListener('keydown', e => {
-    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
-      e.preventDefault();
-      gateOpen();
-    }
-  });
   GATE.raf = requestAnimationFrame(gateLoop);
 }
 
@@ -5512,6 +5505,7 @@ if (SHARE) {
   if (typeof SHARE.aur === 'number') { auroraStrength = SHARE.aur; auroraRange.value = SHARE.aur; auroraVal.textContent = SHARE.aur.toFixed(2); }
   if (typeof SHARE.rot === 'number') { rotSpeed = SHARE.rot; speedRange.value = SHARE.rot; speedVal.textContent = SHARE.rot.toFixed(2); }
   if (SHARE.name) { syncGreetName(SHARE.name); nameInput.value = greetName; }
+  if (typeof SHARE.giftWish === 'string') giftWish.value = SHARE.giftWish;
   if (gateFromEl) gateFromEl.textContent = greetName;
   if (typeof SHARE.snow === 'boolean') { snowOn = SHARE.snow; document.getElementById('snowToggle').checked = SHARE.snow; }
   if (typeof SHARE.photo === 'boolean') { photosOn = SHARE.photo; document.getElementById('photoToggle').checked = SHARE.photo; }
@@ -5535,12 +5529,15 @@ if (SHARE) {
   if (typeof SHARE.topper === 'string' && ['star5', 'star8', 'comet', 'none'].includes(SHARE.topper)) topperStyle = SHARE.topper;
   if (typeof SHARE.turns === 'number') ribbonTurns = Math.min(14, Math.max(4, SHARE.turns));
   if (typeof SHARE.ornCount === 'number') ornamentFactor = Math.min(2, Math.max(.4, SHARE.ornCount));
+  titlePos = readTextPos(SHARE.textTitle);
+  greetPos = readTextPos(SHARE.textGreet);
   if (SHARE.music) applyShareMusic(SHARE.music);
 }
 /* 编辑页：把上次的勾选、名字、参数搬回来（分享版不读本地缓存） */
 let prefTheme = '';
 if (!SHARE) prefTheme = restorePrefs();
 if (!SHARE) restoreMusicPrefs();
+if (!SHARE) restoreGateFrames();
 resize();
 renderPhotoGrid();
 updateLetterPhoto();
@@ -5549,6 +5546,7 @@ const urlTheme = searchParams.get('theme');
 const shareTheme = SHARE && typeof SHARE.theme === 'string' ? SHARE.theme : '';
 const pickTheme = [urlTheme, shareTheme, prefTheme].find(t => t && Object.prototype.hasOwnProperty.call(THEMES, t)) || 'aurora';
 applyTheme(pickTheme, true);
+applyTextPositions();
 syncStudioControls();
 syncToggleControls();
 /* 分享版内嵌的照片，位置沿用作者的排布 */
@@ -5591,3 +5589,4 @@ initGiftGate();
 </script>
 </body>
 </html>
+
